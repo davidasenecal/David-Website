@@ -258,13 +258,13 @@
 
   
     /* Compact stacked artist identity: name, artist tagline, navigation. */
-    .topbar{flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px 0;min-height:0}
+    .topbar{flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:14px 0;min-height:0}
     .brand-identity{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%;text-align:center}
     .brand-identity .brand{width:auto;line-height:1.22}
     .brand-tagline{font-size:10px;line-height:1.3;letter-spacing:.18em;color:var(--accent);white-space:nowrap}
     #mainNav{justify-content:center}
     .home-intro p:not(.hero-caption){margin-top:0}
-    @media(max-width:600px){.topbar{gap:10px;padding:12px 0}.brand-tagline{font-size:9px;letter-spacing:.14em}}
+    @media(max-width:600px){.topbar{gap:20px;padding:12px 0}.brand-tagline{font-size:9px;letter-spacing:.14em}}
 
   
     /* The selected page takes the place of the homepage masthead. */
@@ -347,7 +347,7 @@
 <figure class="hero-masthead" id="heroMasthead"><div class="hero-banner" id="heroBanner"><img class="hero-banner-image" src="https://155182129.cdn6.editmysite.com/uploads/1/5/5/1/155182129/PSLK5NDLVZKYVUWAFSETQPWB.jpeg?width=1280&optimize=medium" alt="Infinity Provision by David Senecal" fetchpriority="high"><div class="hero-banner-overlay"><div class="shell hero-banner-inner"><h1 id="heroTitle">Beyond the <em>surface.</em></h1></div></div></div><figcaption class="hero-caption">Infinity Provision · 72 × 60″ · Acrylic and watercolor on canvas</figcaption></figure>
 <header><div class="shell topbar"><div class="brand-identity"><a class="brand" href="#home" aria-label="David Senecal home">DAVID <span>SENECAL</span></a><div class="eyebrow brand-tagline">Contemporary Visual Artist · Ohio</div></div><nav id="mainNav" aria-label="Main navigation"><a href="#work">Gallery</a><a href="#exhibition-menu">Exhibitions</a><a href="#about">About</a><a href="#interactive">Interactive</a><a href="#contact">Contact</a></nav></div></header>
 <main>
-<section id="home" class="shell home-intro"><div class="home-intro-content"><div><p>Painting as excavation. Layered materials, charged surfaces, symbolic structures, and the traces that endure beneath what is visible.</p></div></div></section>
+<section id="home" aria-label="Home"></section>
 <section id="work" class="section"><div class="shell"><a id="galleryExhibitionBack" class="section-back" href="#exhibition-menu" hidden>← Exhibition details</a><div class="section-head"><div><div id="galleryEyebrow" class="eyebrow">Selected artwork</div><h2 id="galleryHeading" class="section-title">Gallery</h2></div><p id="galleryIntro">Browse paintings and sketches. Tap an image to enlarge it.</p></div>
 <div class="viewer" id="artViewer" aria-label="Artwork collection viewer">
 <div class="viewer-stage" id="viewerStage"><button class="viewer-arrow" id="mainPrev" aria-label="Previous artwork" type="button">←</button><button class="viewer-image-button" type="button" id="mainImageButton" aria-label="Enlarge artwork"><img id="mainImage" alt=""><span class="image-error" id="mainError" hidden>Image unavailable.</span></button><button class="viewer-arrow" id="mainNext" aria-label="Next artwork" type="button">→</button></div>

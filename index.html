@@ -217,16 +217,47 @@
     }
     @media(max-width:360px){#mainNav{gap:3px}#mainNav a{font-size:10px;padding:9px 1px}}
 
+  
+    /* Five art categories fit across the compact viewer; exhibition photos use their own route. */
+    #galleryFilters{flex-wrap:nowrap}
+    @media(max-width:600px){
+      #galleryFilters{display:grid;grid-template-columns:1.38fr .78fr .95fr .77fr 1fr;gap:4px}
+      #galleryFilters .filter{font-size:clamp(9px,2.45vw,11px);letter-spacing:0;text-transform:none;padding:9px 1px;white-space:nowrap;min-width:0;min-height:40px}
+    }
+  
+    /* Full-bleed painting masthead: the identity and navigation sit underneath. */
+    .hero-banner{position:relative;width:100%;height:clamp(350px,42vw,565px);overflow:hidden;isolation:isolate;background:#10120f;flex-shrink:0}
+    .hero-banner-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center 47%;border-radius:0}
+    .hero-banner-overlay{position:absolute;inset:0;display:flex;align-items:center;background:linear-gradient(90deg,rgba(10,12,9,.60) 0%,rgba(10,12,9,.33) 45%,rgba(10,12,9,.07) 100%),linear-gradient(0deg,rgba(10,12,9,.23),transparent 42%)}
+    .hero-banner-inner{display:flex;align-items:center;min-width:0}
+    .hero-banner h1{font:normal clamp(55px,7vw,94px)/.98 var(--serif);letter-spacing:-.055em;color:var(--paper);margin:0;max-width:900px;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+    .hero-banner h1 em{font-weight:normal;color:var(--accent)}
+    .home-intro{padding:clamp(26px,4vw,48px) 0;max-width:1060px}
+    .home-intro-content{display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
+    .home-intro-content>div{max-width:600px}
+    .home-intro p:not(.hero-caption){font-size:16px;line-height:1.7;color:#c3c0b7;margin:12px 0 0}
+    .home-intro .actions{margin-top:20px}
+    .hero-caption{max-width:270px;font-size:11px;line-height:1.55;color:var(--muted);text-align:right;letter-spacing:.04em;margin:0}
+    @media(max-width:800px){
+      .hero-banner{height:clamp(270px,60vw,425px)}
+      .hero-banner-overlay{background:linear-gradient(90deg,rgba(10,12,9,.53),rgba(10,12,9,.16)),linear-gradient(0deg,rgba(10,12,9,.18),transparent 45%)}
+      .hero-banner h1{font-size:clamp(49px,10.7vw,77px);max-width:620px}
+      .home-intro-content{align-items:flex-start;flex-direction:column;gap:16px}
+      .hero-caption{text-align:left;max-width:100%}
+    }
+    @media(max-width:380px){.hero-banner{height:270px}.hero-banner h1{font-size:48px}}
+
   </style>
 </head>
 <body>
+<div class="hero-banner" id="heroBanner"><img class="hero-banner-image" src="https://155182129.cdn6.editmysite.com/uploads/1/5/5/1/155182129/PSLK5NDLVZKYVUWAFSETQPWB.jpeg?width=1280&optimize=medium" alt="Infinity Provision by David Senecal" fetchpriority="high"><div class="hero-banner-overlay"><div class="shell hero-banner-inner"><h1 id="heroTitle">Beyond the <em>surface.</em></h1></div></div></div>
 <header><div class="shell topbar"><a class="brand" href="#home" aria-label="David Senecal home">DAVID <span>SENECAL</span></a><nav id="mainNav" aria-label="Main navigation"><a href="#work">Gallery</a><a href="#exhibition-menu">Exhibitions</a><a href="#about">About</a><a href="#interactive">Interactive</a><a href="#contact">Contact</a></nav></div></header>
 <main>
-<section id="home" class="shell hero"><div><div class="eyebrow">Contemporary Visual Artist · Ohio</div><h1>Beyond the <em>surface.</em></h1><p>Painting as excavation. Layered materials, charged surfaces, symbolic structures, and the traces that endure beneath what is visible.</p><div class="actions"><a class="btn" href="#work">Explore the gallery ↗</a></div></div><figure class="hero-photo"><img src="https://155182129.cdn6.editmysite.com/uploads/1/5/5/1/155182129/PSLK5NDLVZKYVUWAFSETQPWB.jpeg?width=1280&optimize=medium" alt="Infinity Provision by David Senecal" fetchpriority="high"><figcaption>Infinity Provision · 72 × 60″ · Acrylic and watercolor on canvas</figcaption></figure></section>
-<section id="work" class="section"><div class="shell"><div class="section-head"><div><div class="eyebrow">Selected artwork</div><h2 class="section-title">Gallery</h2></div><p>Browse paintings, sketches and exhibition collections in one interactive viewer. Tap an image to enlarge it.</p></div>
+<section id="home" class="shell home-intro"><div class="home-intro-content"><div><div class="eyebrow">Contemporary Visual Artist · Ohio</div><p>Painting as excavation. Layered materials, charged surfaces, symbolic structures, and the traces that endure beneath what is visible.</p><div class="actions"><a class="btn" href="#work">Explore the gallery ↗</a></div></div><p class="hero-caption">Infinity Provision · 72 × 60″ · Acrylic and watercolor on canvas</p></div></section>
+<section id="work" class="section"><div class="shell"><a id="galleryExhibitionBack" class="section-back" href="#exhibition-menu" hidden>← Exhibition details</a><div class="section-head"><div><div id="galleryEyebrow" class="eyebrow">Selected artwork</div><h2 id="galleryHeading" class="section-title">Gallery</h2></div><p id="galleryIntro">Browse paintings and sketches. Tap an image to enlarge it.</p></div>
 <div class="viewer" id="artViewer" aria-label="Artwork collection viewer">
 <div class="filters" id="galleryFilters" role="group" aria-label="Choose a collection">
-<button class="filter" type="button" data-gallery-filter="Paintings" aria-pressed="true">All paintings</button><button class="filter" type="button" data-gallery-filter="Small" aria-pressed="false">Small</button><button class="filter" type="button" data-gallery-filter="Medium" aria-pressed="false">Medium</button><button class="filter" type="button" data-gallery-filter="Large" aria-pressed="false">Large</button><button class="filter" type="button" data-gallery-filter="Sketches" aria-pressed="false">Sketches</button><button class="filter" type="button" data-gallery-filter="Installation" aria-pressed="false">Capitol Equities</button><button class="filter" type="button" data-gallery-filter="Woodland" aria-pressed="false">Woodland</button></div>
+<button class="filter" type="button" data-gallery-filter="Paintings" aria-pressed="true">All paintings</button><button class="filter" type="button" data-gallery-filter="Small" aria-pressed="false">Small</button><button class="filter" type="button" data-gallery-filter="Medium" aria-pressed="false">Medium</button><button class="filter" type="button" data-gallery-filter="Large" aria-pressed="false">Large</button><button class="filter" type="button" data-gallery-filter="Sketches" aria-pressed="false">Sketches</button></div>
 <div class="viewer-selector"><label for="jumpImage"><span>Go to image</span><select id="jumpImage" aria-label="Go to artwork"></select></label><span class="viewer-count" id="galleryStatus" role="status"></span></div>
 <div class="viewer-stage" id="viewerStage"><button class="viewer-arrow" id="mainPrev" aria-label="Previous artwork" type="button">←</button><button class="viewer-image-button" type="button" id="mainImageButton" aria-label="Enlarge artwork"><img id="mainImage" alt=""><span class="image-error" id="mainError" hidden>Image unavailable.</span></button><button class="viewer-arrow" id="mainNext" aria-label="Next artwork" type="button">→</button></div>
 <div class="viewer-caption"><div><h3 id="mainTitle"></h3><p id="mainMeta"></p></div><button class="fullscreen-link" id="fullscreenButton" type="button">Full screen ↗</button></div><div class="viewer-thumbs" id="thumbnailStrip" aria-label="Nearby artwork thumbnails"></div></div>
@@ -234,8 +265,8 @@
 <details class="ideas" id="ideas"><summary>Works &amp; ideas</summary><div class="cards"><article class="card"><div class="tag">Painting series</div><h4>Hidden Layers</h4><p>Ritual imagery, archaeology, and the sacrifice of painting layers.</p></article><article class="card"><div class="tag">Five-panel project</div><h4>Paranoid Cosmology</h4><p>Material tensions of ash, resin, gold, dust, and synthetic surfaces.</p></article><article class="card"><div class="tag">Continuing inquiry</div><h4>Hybrid Topography</h4><p>A developing title and framework for layered terrain and perception.</p></article></div></details></div></section>
 <section id="about" class="section"><div class="shell about"><div><div class="eyebrow">Artist statement</div><h2 class="section-title">What stays<br>beneath.</h2></div><div><p>David Senecal is a contemporary visual artist based in Delaware, Ohio. His practice explores the accumulation and removal of painted layers, finding meaning in what becomes concealed, exposed, or transformed.</p><p>From tactile surfaces to ritual and symbolic structures, the work approaches painting as a material record: part construction, part excavation, part memory.</p><div class="rule"></div><div class="fact"><strong>Location</strong><span>Delaware, Ohio</span></div><div class="fact"><strong>Education</strong><span>Michigan State University, BA, 1998</span></div><div class="fact"><strong>Development</strong><span>Further artistic development in Girona, Spain</span></div><div class="fact"><strong>Practice</strong><span>Painting · mixed media · commissions</span></div></div></div></section>
 <section id="exhibition-menu" class="section"><div class="shell"><div class="eyebrow">Selected projects &amp; presentations</div><h2 class="section-title">Exhibitions</h2><div class="collection-links"><a class="collection-link" href="#capitol-equities"><span><strong>Capitol Equities</strong><small>Smith Brothers Hardware Building · Columbus, Ohio</small></span><span aria-hidden="true">→</span></a><a class="collection-link" href="#woodland-collection"><span><strong>The Woodland Spa Sanctuary</strong><small>Art in a restorative setting · Delaware, Ohio</small></span><span aria-hidden="true">→</span></a><a class="collection-link" href="#exhibitions"><span><strong>Exhibition history</strong><small>Selected exhibitions &amp; commissions</small></span><span aria-hidden="true">→</span></a></div></div></section>
-<section id="capitol-equities" class="section"><div class="shell"><a class="section-back" href="#exhibition-menu">← Exhibitions</a><div class="eyebrow">Ongoing exhibition · Columbus, Ohio</div><h2 class="section-title">Capitol Equities</h2><div class="collection-details"><div><h3>Smith Brothers Hardware Building</h3><div class="feature-facts"><span>30 original paintings</span><span>Installed September 5, 2026</span></div><p>A large-format contemporary painting installation set within the historic industrial architecture of downtown Columbus. The multi-month exhibition is viewable during regular building hours.</p><div class="actions"><a class="btn" data-filter="Installation" href="#work">View exhibition photographs ↗</a><a class="btn secondary" href="https://davidasenecal.square.site/capitol-equities" target="_blank" rel="noopener noreferrer">Exhibition details ↗</a></div></div></div><noscript><p><a href="https://davidasenecal.square.site/capitol-equities">View installation photographs</a></p></noscript></div></section>
-<section id="woodland-collection" class="section"><div class="shell"><a class="section-back" href="#exhibition-menu">← Exhibitions</a><div class="eyebrow">Art &amp; environment · Delaware, Ohio</div><h2 class="section-title">The Woodland Spa Sanctuary</h2><div class="collection-details"><div><h3>A gallery experience rooted in travel, memory and restoration.</h3><p>In collaboration with The Woodland Spa Sanctuary, David has curated a collection of larger and mid-sized paintings for an intimate, restorative setting. The exhibition brings the material presence of contemporary art into a thoughtfully composed woodland retreat.</p><div class="actions"><a class="btn" data-filter="Woodland" href="#work">View Woodland collection ↗</a><a class="btn secondary" href="https://davidasenecal.square.site/the-woodland-spa-sanctuary" target="_blank" rel="noopener noreferrer">Explore the collaboration ↗</a><a class="btn secondary" href="https://thewoodlandspasanctuary.com/" target="_blank" rel="noopener noreferrer">Visit the sanctuary website ↗</a></div></div></div><noscript><p><a href="https://davidasenecal.square.site/the-woodland-spa-sanctuary">View the Woodland collection</a></p></noscript></div></section>
+<section id="capitol-equities" class="section"><div class="shell"><a class="section-back" href="#exhibition-menu">← Exhibitions</a><div class="eyebrow">Ongoing exhibition · Columbus, Ohio</div><h2 class="section-title">Capitol Equities</h2><div class="collection-details"><div><h3>Smith Brothers Hardware Building</h3><div class="feature-facts"><span>30 original paintings</span><span>Installed September 5, 2026</span></div><p>A large-format contemporary painting installation set within the historic industrial architecture of downtown Columbus. The multi-month exhibition is viewable during regular building hours.</p><div class="actions"><a class="btn" href="#capitol-equities/photos">View exhibition photographs ↗</a><a class="btn secondary" href="https://davidasenecal.square.site/capitol-equities" target="_blank" rel="noopener noreferrer">Exhibition details ↗</a></div></div></div><noscript><p><a href="https://davidasenecal.square.site/capitol-equities">View installation photographs</a></p></noscript></div></section>
+<section id="woodland-collection" class="section"><div class="shell"><a class="section-back" href="#exhibition-menu">← Exhibitions</a><div class="eyebrow">Art &amp; environment · Delaware, Ohio</div><h2 class="section-title">The Woodland Spa Sanctuary</h2><div class="collection-details"><div><h3>A gallery experience rooted in travel, memory and restoration.</h3><p>In collaboration with The Woodland Spa Sanctuary, David has curated a collection of larger and mid-sized paintings for an intimate, restorative setting. The exhibition brings the material presence of contemporary art into a thoughtfully composed woodland retreat.</p><div class="actions"><a class="btn" href="#woodland-collection/photos">View Woodland collection ↗</a><a class="btn secondary" href="https://davidasenecal.square.site/the-woodland-spa-sanctuary" target="_blank" rel="noopener noreferrer">Explore the collaboration ↗</a><a class="btn secondary" href="https://thewoodlandspasanctuary.com/" target="_blank" rel="noopener noreferrer">Visit the sanctuary website ↗</a></div></div></div><noscript><p><a href="https://davidasenecal.square.site/the-woodland-spa-sanctuary">View the Woodland collection</a></p></noscript></div></section>
 <section id="exhibitions" class="section"><div class="shell"><a class="section-back" href="#exhibition-menu">← Exhibitions</a><div class="eyebrow">Exhibition history</div><h2 class="section-title">Recent presentations</h2><div class="exhi"><div class="year">2026 · Delaware, Ohio</div><div><h3>What's Kept in the Back</h3><p>Gallery 22 · multi-month exhibition</p></div></div><div class="exhi"><div class="year">2026 · Columbus, Ohio</div><div><h3>Smith Brothers Hardware</h3><p>Capitol Equities · ongoing exhibition installed September 5, 2026 · <a class="textlink" href="#capitol-equities">View installation ↗</a></p></div></div><div class="exhi"><div class="year">Selected commissions</div><div><h3>Greater Columbus Convention Center</h3><p>Historic mural commission</p></div></div></div></section>
 <section id="interactive" class="section engine"><div class="shell"><div class="eyebrow">Interactive artwork · 2026</div><h2 class="section-title">Celestial &amp; Atomic Schematic Sigil Engine</h2><div class="feature"><a class="engine-preview" href="https://davidasenecal.github.io/Tri-Channel-Fourier-Epicycle-Animation-IOS-Photo-Export/index9.html" target="_blank" rel="noopener noreferrer" aria-label="Launch Celestial and Atomic Schematic Sigil Engine"><img class="feature-photo" src="https://0f46da52439b2393b4dc.cdn6.editmysite.com/uploads/b/0f46da52439b2393b4dc58e1839cc442ec91d1dcb97e9fb271014b1af0575cc2/IMG_8721_1797447857.png?width=1280&optimize=medium" alt="Original preview of the Celestial and Atomic Schematic Sigil Engine" loading="lazy"></a><div><h3>Generative &amp; archival instrument</h3><p>Explore the intersection of radio pulsar data, elemental geometry and the material language of painting. Compose and animate your own sigils, experiment with scale, motion and sound, and export the results.</p><div class="actions"><a class="btn" href="https://davidasenecal.github.io/Tri-Channel-Fourier-Epicycle-Animation-IOS-Photo-Export/index9.html" target="_blank" rel="noopener noreferrer">Launch interactive artwork ↗</a><a class="btn secondary" href="https://davidasenecal.square.site/celestial-and-atomic-schematic-sigil-engine" target="_blank" rel="noopener noreferrer">About the engine ↗</a></div></div></div></div></section>
 <section id="contact" class="contact"><div class="eyebrow">Inquiries &amp; commissions</div><h2 class="section-title">Begin a conversation.</h2><p>For artwork availability, exhibition inquiries, or commissioned paintings, use your preferred contact channel. You can copy a ready-made inquiry below.</p><button class="btn" id="copyInquiry" type="button">Copy inquiry text ↗</button><div class="notice" id="notice" aria-live="polite"></div></section>
@@ -295,25 +326,38 @@ const panels=[...document.querySelectorAll('main > section')],pages=new Map(pane
 const navLinks=[...nav.querySelectorAll('a')];
 const exhibitionViews=new Set(['exhibition-menu','capitol-equities','woodland-collection','exhibitions']);
 const titles={home:'Home',work:'Gallery','exhibition-menu':'Exhibitions',about:'About','capitol-equities':'Capitol Equities','woodland-collection':'Woodland Spa Sanctuary',exhibitions:'Exhibition History',interactive:'Interactive Artwork',contact:'Contact'};
-let activeView='',galleryInitialized=false;
+let activeView='',activeViewKey='',galleryInitialized=false;
+const galleryHeading=document.getElementById('galleryHeading'),galleryIntro=document.getElementById('galleryIntro'),galleryEyebrow=document.getElementById('galleryEyebrow'),galleryBack=document.getElementById('galleryExhibitionBack'),galleryFilters=document.getElementById('galleryFilters'),galleryIdeas=document.getElementById('ideas');
+const photoRoutes={Installation:'capitol-equities',Woodland:'woodland-collection'};
 function readRoute(fragment=location.hash){
  let [id,selection]=fragment.slice(1).split('/');
- if(id==='ideas')return {id:'work',selection:null,ideas:true};
+ if(id==='ideas')return {id:'work',selection:null,ideas:true,exhibition:null};
+ if(id==='capitol-equities'&&selection==='photos')return {id:'work',selection:'Installation',ideas:false,exhibition:id};
+ if(id==='woodland-collection'&&selection==='photos')return {id:'work',selection:'Woodland',ideas:false,exhibition:id};
+ if(id==='work'&&photoRoutes[selection])return {id:'work',selection,ideas:false,exhibition:photoRoutes[selection]};
  if(!pages.has(id))id='home';
- return {id,selection:collections[selection]?selection:null,ideas:false};
+ return {id,selection:id==='work'&&collections[selection]?selection:null,ideas:false,exhibition:null};
 }
 function showRoute({focus=false,scroll=true}={}){
- const route=readRoute(),changed=activeView!==route.id;activeView=route.id;
+ const route=readRoute(),key=route.id+':'+(route.exhibition||''),changed=activeViewKey!==key;activeView=route.id;activeViewKey=key;
  panels.forEach(p=>{p.hidden=p.id!==route.id});
- navLinks.forEach(a=>{const match=a.getAttribute('href')==='#'+route.id||(exhibitionViews.has(route.id)&&a.getAttribute('href')==='#exhibition-menu');if(match)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const navTarget=route.exhibition?'exhibition-menu':route.id;
+ navLinks.forEach(a=>{const match=a.getAttribute('href')==='#'+navTarget||(exhibitionViews.has(navTarget)&&a.getAttribute('href')==='#exhibition-menu');if(match)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(route.id==='work'){
-  if(!galleryInitialized||route.selection&&route.selection!==category){setFilter(route.selection||'Paintings');galleryInitialized=true}
-  if(route.ideas)document.getElementById('ideas').open=true;
+  const isExhibition=Boolean(route.exhibition);
+  galleryFilters.hidden=isExhibition;galleryIdeas.hidden=isExhibition;galleryBack.hidden=!isExhibition;
+  galleryHeading.textContent=isExhibition?titles[route.exhibition]:'Gallery';
+  galleryEyebrow.textContent=isExhibition?'Exhibition photographs':'Selected artwork';
+  galleryIntro.textContent=isExhibition?'Browse installation photographs. Tap an image to enlarge it.':'Browse paintings and sketches. Tap an image to enlarge it.';
+  if(isExhibition){galleryBack.setAttribute('href','#'+route.exhibition);galleryBack.textContent='← Exhibition details'}
+  const desired=route.selection||(!galleryInitialized||photoRoutes[category]?'Paintings':category);
+  if(!galleryInitialized||desired!==category){setFilter(desired);galleryInitialized=true}
+  if(route.ideas)galleryIdeas.open=true;
  }
- document.title=route.id==='home'?'David Senecal | Contemporary Artist':titles[route.id]+' | David Senecal';
- if(scroll&&changed)window.scrollTo({top:0,behavior:'instant'});
- if(focus&&changed){const heading=pages.get(route.id).querySelector('h1,h2');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}}
- if(route.ideas)document.getElementById('ideas').scrollIntoView({block:'start'});
+ document.title=route.id==='home'?'David Senecal | Contemporary Artist':(route.exhibition?titles[route.exhibition]+' · Photos':titles[route.id])+' | David Senecal';
+ if(scroll&&(changed||focus))window.scrollTo({top:route.id==='home'?0:document.getElementById('heroBanner').offsetHeight,behavior:'instant'});
+ if(focus&&changed){const heading=route.id==='home'?document.getElementById('heroTitle'):pages.get(route.id).querySelector('h1,h2');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}}
+ if(route.ideas)galleryIdeas.scrollIntoView({block:'start'});
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest?.('a[href^="#"]');if(!a||e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
@@ -323,7 +367,7 @@ document.addEventListener('click',e=>{
  showRoute({focus:true});
 });
 window.addEventListener('popstate',()=>showRoute());window.addEventListener('hashchange',()=>showRoute());
-showRoute({scroll:false});
+showRoute({scroll:Boolean(location.hash&&location.hash!=='#home')});
 })();
 </script>
 </body>

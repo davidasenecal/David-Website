@@ -247,13 +247,66 @@
     }
     @media(max-width:380px){.hero-banner{height:270px}.hero-banner h1{font-size:48px}}
 
+  
+    /* Preserve the original painting brightness; reserve shading for the headline only. */
+    .hero-masthead{margin:0;width:100%;flex-shrink:0}
+    .hero-banner-overlay{align-items:flex-end;padding-bottom:clamp(22px,3.8vw,50px);background:linear-gradient(0deg,rgba(10,12,9,.24) 0%,rgba(10,12,9,.07) 27%,transparent 58%)}
+    .hero-banner h1{text-shadow:0 2px 6px rgba(0,0,0,.48),0 3px 14px rgba(0,0,0,.22)}
+    .hero-masthead .hero-caption{width:min(1240px,calc(100% - 48px));max-width:none;margin:0 auto;text-align:left;padding:9px 0 10px;letter-spacing:.035em}
+    @media(max-width:800px){.hero-banner-overlay{align-items:flex-end;padding-bottom:22px;background:linear-gradient(0deg,rgba(10,12,9,.23) 0%,rgba(10,12,9,.065) 29%,transparent 58%)}}
+    @media(max-width:550px){.hero-masthead .hero-caption{width:calc(100% - 34px);padding:8px 0 9px}.hero-banner-overlay{padding-bottom:18px}}
+
+  
+    /* Compact stacked artist identity: name, artist tagline, navigation. */
+    .topbar{flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px 0;min-height:0}
+    .brand-identity{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:100%;text-align:center}
+    .brand-identity .brand{width:auto;line-height:1.22}
+    .brand-tagline{font-size:10px;line-height:1.3;letter-spacing:.18em;color:var(--accent);white-space:nowrap}
+    #mainNav{justify-content:center}
+    .home-intro p:not(.hero-caption){margin-top:0}
+    @media(max-width:600px){.topbar{gap:10px;padding:12px 0}.brand-tagline{font-size:9px;letter-spacing:.14em}}
+
+  
+    /* The selected page takes the place of the homepage masthead. */
+    body.section-mode main{flex:0 0 auto;min-width:0}
+    body.section-mode main>.section{padding:clamp(20px,3.5vw,42px) 0}
+    body.section-mode main>.contact{margin:clamp(18px,3vw,36px) auto}
+    body.section-mode header{border-top:1px solid var(--line)}
+    body.section-mode #work{padding:10px 0 16px}
+    body.section-mode #work>.shell{width:min(1240px,calc(100% - 24px))}
+    body.section-mode #work .section-head{align-items:center;margin:0 0 10px}
+    body.section-mode #work .section-title{font-size:clamp(27px,4vw,44px);margin:3px 0 0}
+    body.section-mode #work .section-head p{font-size:12px}
+    body.section-mode #work .viewer{padding:clamp(8px,1.4vw,18px)}
+    body.section-mode #work .viewer-image-button{height:clamp(220px,38vw,430px)}
+    body.section-mode #work .viewer-thumb{aspect-ratio:1.9;max-height:100px}
+    body.section-mode #work .viewer-thumbs{padding-top:9px}
+    body.section-mode #work .ideas{margin-top:12px}
+    body.section-mode #work .section-back{margin:0 0 8px}
+    @media(max-width:600px){
+      body.section-mode #work>.shell{width:calc(100% - 18px)}
+      body.section-mode #work .section-head p{margin-top:4px}
+      body.section-mode #work .viewer-image-button{height:clamp(200px,57vw,290px)}
+      body.section-mode #work .viewer-thumb{aspect-ratio:1.25}
+      body.section-mode #work .viewer-caption{padding:9px 0}
+      body.section-mode #work .viewer .filters{margin-bottom:8px}
+      body.section-mode #work .viewer-selector{margin-bottom:8px}
+    }
+    /* Fast, non-disruptive image crossfade (including full-screen viewing). */
+    .viewer-image-button,.lightbox-stage{position:relative;isolation:isolate}
+    .image-fade-ghost{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:100%!important;object-fit:contain!important;pointer-events:none!important;z-index:1;animation:gallery-fade-out 170ms ease-out both}
+    .image-fade-in{animation:gallery-fade-in 170ms ease-out both}
+    @keyframes gallery-fade-out{from{opacity:1}to{opacity:0}}
+    @keyframes gallery-fade-in{from{opacity:.3}to{opacity:1}}
+    @media(prefers-reduced-motion:reduce){.image-fade-ghost{display:none!important}.image-fade-in{animation:none!important}}
+
   </style>
 </head>
 <body>
-<div class="hero-banner" id="heroBanner"><img class="hero-banner-image" src="https://155182129.cdn6.editmysite.com/uploads/1/5/5/1/155182129/PSLK5NDLVZKYVUWAFSETQPWB.jpeg?width=1280&optimize=medium" alt="Infinity Provision by David Senecal" fetchpriority="high"><div class="hero-banner-overlay"><div class="shell hero-banner-inner"><h1 id="heroTitle">Beyond the <em>surface.</em></h1></div></div></div>
-<header><div class="shell topbar"><a class="brand" href="#home" aria-label="David Senecal home">DAVID <span>SENECAL</span></a><nav id="mainNav" aria-label="Main navigation"><a href="#work">Gallery</a><a href="#exhibition-menu">Exhibitions</a><a href="#about">About</a><a href="#interactive">Interactive</a><a href="#contact">Contact</a></nav></div></header>
+<figure class="hero-masthead" id="heroMasthead"><div class="hero-banner" id="heroBanner"><img class="hero-banner-image" src="https://155182129.cdn6.editmysite.com/uploads/1/5/5/1/155182129/PSLK5NDLVZKYVUWAFSETQPWB.jpeg?width=1280&optimize=medium" alt="Infinity Provision by David Senecal" fetchpriority="high"><div class="hero-banner-overlay"><div class="shell hero-banner-inner"><h1 id="heroTitle">Beyond the <em>surface.</em></h1></div></div></div><figcaption class="hero-caption">Infinity Provision · 72 × 60″ · Acrylic and watercolor on canvas</figcaption></figure>
+<header><div class="shell topbar"><div class="brand-identity"><a class="brand" href="#home" aria-label="David Senecal home">DAVID <span>SENECAL</span></a><div class="eyebrow brand-tagline">Contemporary Visual Artist · Ohio</div></div><nav id="mainNav" aria-label="Main navigation"><a href="#work">Gallery</a><a href="#exhibition-menu">Exhibitions</a><a href="#about">About</a><a href="#interactive">Interactive</a><a href="#contact">Contact</a></nav></div></header>
 <main>
-<section id="home" class="shell home-intro"><div class="home-intro-content"><div><div class="eyebrow">Contemporary Visual Artist · Ohio</div><p>Painting as excavation. Layered materials, charged surfaces, symbolic structures, and the traces that endure beneath what is visible.</p><div class="actions"><a class="btn" href="#work">Explore the gallery ↗</a></div></div><p class="hero-caption">Infinity Provision · 72 × 60″ · Acrylic and watercolor on canvas</p></div></section>
+<section id="home" class="shell home-intro"><div class="home-intro-content"><div><p>Painting as excavation. Layered materials, charged surfaces, symbolic structures, and the traces that endure beneath what is visible.</p></div></div></section>
 <section id="work" class="section"><div class="shell"><a id="galleryExhibitionBack" class="section-back" href="#exhibition-menu" hidden>← Exhibition details</a><div class="section-head"><div><div id="galleryEyebrow" class="eyebrow">Selected artwork</div><h2 id="galleryHeading" class="section-title">Gallery</h2></div><p id="galleryIntro">Browse paintings and sketches. Tap an image to enlarge it.</p></div>
 <div class="viewer" id="artViewer" aria-label="Artwork collection viewer">
 <div class="filters" id="galleryFilters" role="group" aria-label="Choose a collection">
@@ -294,10 +347,28 @@ const collections={Paintings:paintings,Small:paintings.filter(p=>p.category==='S
 const names={Paintings:'Paintings',Small:'Small paintings',Medium:'Medium paintings',Large:'Large paintings',Sketches:'Sketches',Installation:'Capitol Equities',Woodland:'Woodland Spa Sanctuary'};
 let category='Paintings',viewList=paintings,viewIndex=0,returnFocus=null,priorOverflow='',suppressClickUntil=0;
 function caption(item){return item.caption||(item.category==='Sketches'?'Sketch collection':item.category+' artwork')}
-function setImage(image,error,item,width){image.hidden=false;if(error)error.hidden=true;image.alt=item.title;image.dataset.retry='';image.src=url(item,width)}
-function setupError(image,error,getItem){image.addEventListener('error',()=>{const item=getItem();if(item&&!image.dataset.retry){image.dataset.retry='1';image.src=url(item,item.base===paintingBase?160:2400)}else{image.hidden=true;if(error)error.hidden=false}})}
-setupError(mainImage,mainError,()=>viewList[viewIndex]);setupError(large,largeError,()=>viewList[viewIndex]);
-function paintViewer(){const item=viewList[viewIndex];setImage(large,largeError,item,item.fullWidth);largeTitle.textContent=item.title;largeMeta.textContent=caption(item);position.textContent=(viewIndex+1)+' / '+viewList.length;}
+/* Preload the next image, then crossfade it with the currently displayed image. */
+const imageTransitions=new WeakMap();
+function setImage(image,error,item,width,onReady){
+ let state=imageTransitions.get(image);if(!state){state={token:0,ghost:null,timer:null};imageTransitions.set(image,state)}
+ const token=++state.token,primary=url(item,width),backup=url(item,item.base===paintingBase?160:2400);
+ const parent=image.parentElement;parent?.setAttribute('aria-busy','true');if(error)error.hidden=true;
+ const current=()=>state.token===token;
+ function clean(){if(state.timer){clearTimeout(state.timer);state.timer=null}if(state.ghost){state.ghost.remove();state.ghost=null}image.classList.remove('image-fade-in')}
+ function finish(src){if(!current())return;clean();const previous=image.currentSrc||image.src||'';
+  const canFade=parent&&image.complete&&image.naturalWidth>0&&!image.hidden&&previous!==src&&!(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  if(canFade){const ghost=image.cloneNode(false);ghost.removeAttribute('id');ghost.removeAttribute('style');ghost.className='image-fade-ghost';ghost.alt='';ghost.setAttribute('aria-hidden','true');ghost.src=previous;parent.append(ghost);state.ghost=ghost}
+  image.alt=item.title;image.hidden=false;image.src=src;if(error)error.hidden=true;
+  if(canFade){void image.offsetWidth;image.classList.add('image-fade-in');state.timer=setTimeout(clean,230)}
+  parent?.removeAttribute('aria-busy');onReady?.();
+ }
+ function fail(){if(!current())return;clean();image.hidden=true;if(error)error.hidden=false;parent?.removeAttribute('aria-busy');onReady?.()}
+ if(typeof Image==='undefined'){finish(primary);return}
+ function attempt(src,allowFallback){const preloader=new Image();preloader.onload=()=>finish(src);preloader.onerror=()=>{if(!current())return;if(allowFallback&&backup!==src)attempt(backup,false);else fail()};preloader.src=src;}
+ if(image.complete&&image.naturalWidth>0&&(image.currentSrc||image.src)===primary){finish(primary);return}
+ attempt(primary,true);
+}
+function paintViewer(){const item=viewList[viewIndex];position.textContent=(viewIndex+1)+' / '+viewList.length;setImage(large,largeError,item,item.fullWidth,()=>{largeTitle.textContent=item.title;largeMeta.textContent=caption(item)})}
 function renderThumbs(focusIndex){
  const count=Math.min(5,viewList.length),start=Math.max(0,Math.min(viewIndex-Math.floor(count/2),viewList.length-count));strip.replaceChildren();
  for(let i=start;i<start+count;i++){
@@ -307,7 +378,9 @@ function renderThumbs(focusIndex){
 }
 function showIndex(index,focusIndex){
  viewIndex=(index+viewList.length)%viewList.length;const item=viewList[viewIndex];
- setImage(mainImage,mainError,item,item.base===paintingBase?1280:1280);mainTitle.textContent=item.title;mainMeta.textContent=caption(item);mainButton.setAttribute('aria-label','Enlarge '+item.title);status.textContent=(viewIndex+1)+' / '+viewList.length;jump.value=String(viewIndex);renderThumbs(focusIndex);if(dialog.open)paintViewer();
+ status.textContent=(viewIndex+1)+' / '+viewList.length;jump.value=String(viewIndex);renderThumbs(focusIndex);
+ setImage(mainImage,mainError,item,1280,()=>{mainTitle.textContent=item.title;mainMeta.textContent=caption(item);mainButton.setAttribute('aria-label','Enlarge '+item.title)});
+ if(dialog.open)paintViewer();
 }
 function setFilter(value){if(!collections[value])return;category=value;viewList=collections[value];jump.replaceChildren();viewList.forEach((item,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=(i+1)+'. '+item.title;jump.append(option)});filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.galleryFilter===category)));showIndex(0)}
 function step(n){showIndex(viewIndex+n)}
@@ -322,6 +395,7 @@ dialog.addEventListener('keydown',arrowKeys);document.getElementById('artViewer'
 function enableSwipe(target){let start=null;target.addEventListener('touchstart',e=>{start=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});target.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start[0],dy=t.clientY-start[1];start=null;if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy)){suppressClickUntil=Date.now()+350;step(dx<0?1:-1)}},{passive:true});target.addEventListener('touchcancel',()=>{start=null})}
 enableSwipe(mainButton);enableSwipe(stage);
 /* On-demand page navigation. All panels remain available without JavaScript. */
+const mainContent=document.querySelector('main'),heroMasthead=document.getElementById('heroMasthead');
 const panels=[...document.querySelectorAll('main > section')],pages=new Map(panels.map(p=>[p.id,p]));
 const navLinks=[...nav.querySelectorAll('a')];
 const exhibitionViews=new Set(['exhibition-menu','capitol-equities','woodland-collection','exhibitions']);
@@ -341,6 +415,8 @@ function readRoute(fragment=location.hash){
 function showRoute({focus=false,scroll=true}={}){
  const route=readRoute(),key=route.id+':'+(route.exhibition||''),changed=activeViewKey!==key;activeView=route.id;activeViewKey=key;
  panels.forEach(p=>{p.hidden=p.id!==route.id});
+ const isHome=route.id==='home';heroMasthead.hidden=!isHome;document.body.classList.toggle('section-mode',!isHome);
+ if(isHome){if(header.nextElementSibling!==mainContent)header.after(mainContent)}else if(mainContent.nextElementSibling!==header){document.body.insertBefore(mainContent,header)}
  const navTarget=route.exhibition?'exhibition-menu':route.id;
  navLinks.forEach(a=>{const match=a.getAttribute('href')==='#'+navTarget||(exhibitionViews.has(navTarget)&&a.getAttribute('href')==='#exhibition-menu');if(match)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(route.id==='work'){
@@ -355,7 +431,7 @@ function showRoute({focus=false,scroll=true}={}){
   if(route.ideas)galleryIdeas.open=true;
  }
  document.title=route.id==='home'?'David Senecal | Contemporary Artist':(route.exhibition?titles[route.exhibition]+' · Photos':titles[route.id])+' | David Senecal';
- if(scroll&&(changed||focus))window.scrollTo({top:route.id==='home'?0:document.getElementById('heroBanner').offsetHeight,behavior:'instant'});
+ if(scroll&&(changed||focus))window.scrollTo({top:0,behavior:'instant'});
  if(focus&&changed){const heading=route.id==='home'?document.getElementById('heroTitle'):pages.get(route.id).querySelector('h1,h2');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}}
  if(route.ideas)galleryIdeas.scrollIntoView({block:'start'});
 }

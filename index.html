@@ -122,15 +122,107 @@
     .collection-details .actions{margin-top:26px}
     @media(max-width:600px){.viewer{padding:10px}.viewer-stage{grid-template-columns:35px minmax(0,1fr) 35px;padding:6px;gap:4px}.viewer-arrow{min-width:35px;min-height:44px;font-size:19px}.viewer-image-button{height:clamp(230px,72vw,380px)}.viewer-zoom{right:5px;top:5px;min-width:34px;min-height:34px}.viewer-selector{gap:6px}.viewer-selector label span{display:none}.viewer-selector select{padding:9px 7px;font-size:12px}.viewer-count{font-size:11px}.viewer-caption{gap:8px;align-items:flex-start}.viewer-caption h3{font-size:21px}.viewer-caption p{font-size:12px}.viewer-caption .fullscreen-link{padding:10px 7px;font-size:9px}.viewer-thumbs{gap:5px;padding-top:10px}.viewer-thumb{padding:2px;aspect-ratio:1}.viewer-thumb[aria-current=true]{padding:1px}.viewer .filter{padding:9px 10px;font-size:10px}}
 
+  
+    /* Soft corner treatment + compact on-demand navigation. */
+    :root{--radius-small:8px;--radius-control:11px;--radius-panel:20px;--radius-stage:14px}
+    body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+    main{flex:1}
+    .btn,.viewer-caption .fullscreen-link{border-radius:var(--radius-control);transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+    .btn:not(.secondary):hover{box-shadow:0 5px 15px rgba(214,167,106,.15)}
+    .btn.secondary:hover{background:rgba(241,238,231,.055);border-color:var(--accent)}
+    .filter{border-radius:var(--radius-small);transition:background .18s ease,border-color .18s ease,color .18s ease}
+    .filter:not([aria-pressed="true"]):hover{background:rgba(241,238,231,.055);border-color:rgba(214,167,106,.6)}
+    .hero-photo img,.feature-photo,.art{border-radius:10px}
+    .hero-photo img{box-shadow:10px 12px 0 rgba(201,159,94,.045),0 22px 48px #0005}
+    .viewer{border-radius:var(--radius-panel);background:#151713;box-shadow:0 18px 48px #0004}
+    .viewer-stage{border-radius:var(--radius-stage)}
+    .viewer-selector select,.viewer-image-button,.viewer-arrow,.viewer-zoom,.lightbox button{border-radius:var(--radius-control)}
+    .viewer-arrow,.viewer-caption .fullscreen-link,.viewer-thumb,.lightbox button{transition:border-color .18s ease,background .18s ease,color .18s ease}
+    .viewer-arrow:hover,.lightbox button:hover{background:#2e3229}
+    .viewer-thumb,.gallery-image{border-radius:9px}
+    .viewer-thumb[aria-current=true]{box-shadow:0 0 0 1px rgba(214,167,106,.5)}
+    button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+    .contact :focus-visible{outline-color:#75532e}
+    .contact{width:min(1240px,calc(100% - 48px));margin:clamp(24px,5vw,65px) auto;border-radius:var(--radius-panel);box-shadow:0 16px 42px #0002;padding:clamp(45px,7vw,90px) 24px}
+    .topbar{height:auto;min-height:76px;padding:12px 0;align-items:center;flex-direction:row;gap:20px}
+    #mainNav{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;width:auto;padding:0}
+    #mainNav a{border:1px solid var(--line);border-radius:9px;padding:11px 13px;line-height:1.15;letter-spacing:.05em;font-size:11px;background:#22251f;white-space:nowrap;transition:background .18s ease,border-color .18s ease,color .18s ease}
+    #mainNav a:hover,#mainNav a[aria-current=page]{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+    .hero{min-height:0;max-width:1060px;padding:clamp(42px,6vw,80px) 0;gap:clamp(28px,5vw,70px);grid-template-columns:1.05fr .95fr}
+    .hero h1{font-size:clamp(55px,7vw,94px);line-height:.98;margin:18px 0 22px}
+    .hero p{font-size:16px;line-height:1.7;max-width:475px}
+    .hero .actions{margin-top:24px}
+    .hero-photo img{height:clamp(240px,34vw,430px)}
+    .section{padding:clamp(30px,4.5vw,64px) 0;border-top:0}
+    .section-title{font-size:clamp(38px,5.5vw,62px);margin:8px 0 18px;line-height:1.06}
+    .section-head{margin-bottom:24px}
+    .section-head p{font-size:14px;max-width:390px}
+    .viewer-image-button{height:clamp(245px,39vw,465px)}
+    .viewer .filters{margin-bottom:12px}
+    .viewer-caption{padding:12px 0}
+    .viewer-thumb{aspect-ratio:1.65}
+    .ideas{margin-top:20px;border:1px solid var(--line);border-radius:12px;padding:0 16px;background:#20231c}
+    .ideas summary{padding:14px 0;cursor:pointer;color:var(--paper);font:normal 21px var(--serif)}
+    .ideas summary::marker{color:var(--accent)}
+    .ideas .cards{padding:4px 0 20px}
+    .collection-links{display:grid;gap:12px;max-width:850px;margin-top:24px}
+    .collection-link{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#20231d;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,25px);transition:background .18s ease,border-color .18s ease}
+    .collection-link:hover{background:#292d24;border-color:var(--accent)}
+    .collection-link strong{display:block;font:normal clamp(22px,3vw,29px) var(--serif);margin:0 0 3px}
+    .collection-link small{display:block;font-size:12px;color:var(--muted)}
+    .collection-link>span:last-child{color:var(--accent);font-size:23px}
+    .section-back{display:inline-flex;align-items:center;margin:0 0 20px;color:var(--accent);font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+    .section-back:hover{text-decoration:underline}
+    .engine .feature{margin:14px 0 0}
+    .engine-preview img{max-height:390px}
+    footer{padding:23px 0}
+    [hidden]{display:none!important}
+    @media(min-width:1201px){.lightbox{border-radius:18px}}
+    @media(max-width:800px){
+      .topbar{flex-wrap:wrap;justify-content:center;gap:10px;padding:12px 0}
+      .brand{width:100%;text-align:center}
+      #mainNav{width:100%;justify-content:center;gap:5px;flex-wrap:wrap}
+      #mainNav a{font-size:10px;padding:10px 9px;letter-spacing:.025em}
+      .hero{grid-template-columns:1fr;gap:24px;padding:32px 0 38px}
+      .hero h1{font-size:clamp(49px,10.7vw,77px);margin:13px 0 16px}
+      .hero p{margin-bottom:0}
+      .hero .actions{margin-top:20px}
+      .hero-photo img{height:clamp(215px,55vw,365px)}
+      .hero-photo figcaption{margin-top:7px}
+      .viewer-image-button{height:clamp(235px,55vw,365px)}
+      .section{padding:30px 0}
+      .section-title{font-size:clamp(35px,7.8vw,55px)}
+      .about{gap:5px}
+      .about p{font-size:16px}
+    }
+    @media(max-width:600px){
+      :root{--radius-panel:15px;--radius-stage:11px;--radius-control:9px;--radius-small:7px}
+      #mainNav a{min-height:38px;padding:10px 7px;font-size:10px}
+      .hero-photo img,.feature-photo{border-radius:8px}
+      .viewer-thumb{border-radius:7px;aspect-ratio:1.12}
+      .contact{width:calc(100% - 34px)}
+      .lightbox{border-radius:0}
+      .section-head{margin-bottom:16px}
+      .section-head p{margin-top:8px}
+    }
+    @media(prefers-reduced-motion:reduce){.btn,.filter,#mainNav a,.viewer-arrow,.viewer-thumb,.fullscreen-link,.lightbox button,.collection-link{transition:none}.btn:hover{transform:none}}
+
+  
+    /* Keep all five primary navigation buttons visible in a single row. */
+    #mainNav{flex-wrap:nowrap;min-width:0}
+    #mainNav a{display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;min-width:0}
+    @media(max-width:800px){
+      #mainNav{display:grid;grid-template-columns:.94fr 1.20fr .77fr 1.16fr .98fr;gap:4px;width:100%;align-items:stretch;justify-content:stretch}
+      #mainNav a{font-size:clamp(10px,2.8vw,12px);letter-spacing:0;text-transform:none;padding:9px 2px;min-height:44px;border-radius:8px}
+    }
+    @media(max-width:360px){#mainNav{gap:3px}#mainNav a{font-size:10px;padding:9px 1px}}
+
   </style>
 </head>
 <body>
-<header><div class="shell topbar"><a class="brand" href="#home" aria-label="David Senecal home">DAVID <span>SENECAL</span></a><button class="mobile-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" type="button">Menu ☰</button><nav id="mainNav" aria-label="Main navigation">
-<details class="nav-group"><summary>Work</summary><div class="nav-menu"><a href="#work" data-filter="Paintings">All paintings</a><a href="#work" data-filter="Small">Small artwork</a><a href="#work" data-filter="Medium">Medium artwork</a><a href="#work" data-filter="Large">Large artwork</a><a href="#work" data-filter="Sketches">Sketches</a><a href="#ideas">Works &amp; ideas</a></div></details>
-<details class="nav-group"><summary>Exhibitions</summary><div class="nav-menu"><a href="#capitol-equities">Capitol Equities — ongoing</a><a href="#work" data-filter="Installation">Capitol Equities photos</a><a href="#woodland-collection">Woodland Spa Sanctuary</a><a href="#work" data-filter="Woodland">Woodland photos</a><a href="#exhibitions">Exhibition history</a></div></details>
-<a href="#interactive">Interactive artwork</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
+<header><div class="shell topbar"><a class="brand" href="#home" aria-label="David Senecal home">DAVID <span>SENECAL</span></a><nav id="mainNav" aria-label="Main navigation"><a href="#work">Gallery</a><a href="#exhibition-menu">Exhibitions</a><a href="#about">About</a><a href="#interactive">Interactive</a><a href="#contact">Contact</a></nav></div></header>
 <main>
-<section id="home" class="shell hero"><div><div class="eyebrow">Contemporary Visual Artist · Ohio</div><h1>Beyond<br>the <em>surface.</em></h1><p>Painting as excavation. Layered materials, charged surfaces, symbolic structures, and the traces that endure beneath what is visible.</p><div class="actions"><a class="btn" href="#work">Explore the Work ↗</a><a class="btn secondary" href="#interactive">Interactive artwork</a></div></div><figure class="hero-photo"><img src="https://155182129.cdn6.editmysite.com/uploads/1/5/5/1/155182129/PSLK5NDLVZKYVUWAFSETQPWB.jpeg?width=1280&optimize=medium" alt="Infinity Provision by David Senecal" fetchpriority="high"><figcaption>Infinity Provision · 72 × 60″ · Acrylic and watercolor on canvas</figcaption></figure></section>
+<section id="home" class="shell hero"><div><div class="eyebrow">Contemporary Visual Artist · Ohio</div><h1>Beyond the <em>surface.</em></h1><p>Painting as excavation. Layered materials, charged surfaces, symbolic structures, and the traces that endure beneath what is visible.</p><div class="actions"><a class="btn" href="#work">Explore the gallery ↗</a></div></div><figure class="hero-photo"><img src="https://155182129.cdn6.editmysite.com/uploads/1/5/5/1/155182129/PSLK5NDLVZKYVUWAFSETQPWB.jpeg?width=1280&optimize=medium" alt="Infinity Provision by David Senecal" fetchpriority="high"><figcaption>Infinity Provision · 72 × 60″ · Acrylic and watercolor on canvas</figcaption></figure></section>
 <section id="work" class="section"><div class="shell"><div class="section-head"><div><div class="eyebrow">Selected artwork</div><h2 class="section-title">Gallery</h2></div><p>Browse paintings, sketches and exhibition collections in one interactive viewer. Tap an image to enlarge it.</p></div>
 <div class="viewer" id="artViewer" aria-label="Artwork collection viewer">
 <div class="filters" id="galleryFilters" role="group" aria-label="Choose a collection">
@@ -139,14 +231,15 @@
 <div class="viewer-stage" id="viewerStage"><button class="viewer-arrow" id="mainPrev" aria-label="Previous artwork" type="button">←</button><button class="viewer-image-button" type="button" id="mainImageButton" aria-label="Enlarge artwork"><img id="mainImage" alt=""><span class="image-error" id="mainError" hidden>Image unavailable.</span></button><button class="viewer-arrow" id="mainNext" aria-label="Next artwork" type="button">→</button></div>
 <div class="viewer-caption"><div><h3 id="mainTitle"></h3><p id="mainMeta"></p></div><button class="fullscreen-link" id="fullscreenButton" type="button">Full screen ↗</button></div><div class="viewer-thumbs" id="thumbnailStrip" aria-label="Nearby artwork thumbnails"></div></div>
 <noscript><p>Browse the original <a href="https://davidasenecal.square.site/gallery">painting gallery</a> and <a href="https://davidasenecal.square.site/sketches">sketches</a>.</p></noscript>
-<div class="ideas" id="ideas"><h3>Works &amp; ideas</h3><div class="cards"><article class="card"><div class="tag">Painting series</div><h4>Hidden Layers</h4><p>Ritual imagery, archaeology, and the sacrifice of painting layers.</p></article><article class="card"><div class="tag">Five-panel project</div><h4>Paranoid Cosmology</h4><p>Material tensions of ash, resin, gold, dust, and synthetic surfaces.</p></article><article class="card"><div class="tag">Continuing inquiry</div><h4>Hybrid Topography</h4><p>A developing title and framework for layered terrain and perception.</p></article></div></div></div></section>
+<details class="ideas" id="ideas"><summary>Works &amp; ideas</summary><div class="cards"><article class="card"><div class="tag">Painting series</div><h4>Hidden Layers</h4><p>Ritual imagery, archaeology, and the sacrifice of painting layers.</p></article><article class="card"><div class="tag">Five-panel project</div><h4>Paranoid Cosmology</h4><p>Material tensions of ash, resin, gold, dust, and synthetic surfaces.</p></article><article class="card"><div class="tag">Continuing inquiry</div><h4>Hybrid Topography</h4><p>A developing title and framework for layered terrain and perception.</p></article></div></details></div></section>
 <section id="about" class="section"><div class="shell about"><div><div class="eyebrow">Artist statement</div><h2 class="section-title">What stays<br>beneath.</h2></div><div><p>David Senecal is a contemporary visual artist based in Delaware, Ohio. His practice explores the accumulation and removal of painted layers, finding meaning in what becomes concealed, exposed, or transformed.</p><p>From tactile surfaces to ritual and symbolic structures, the work approaches painting as a material record: part construction, part excavation, part memory.</p><div class="rule"></div><div class="fact"><strong>Location</strong><span>Delaware, Ohio</span></div><div class="fact"><strong>Education</strong><span>Michigan State University, BA, 1998</span></div><div class="fact"><strong>Development</strong><span>Further artistic development in Girona, Spain</span></div><div class="fact"><strong>Practice</strong><span>Painting · mixed media · commissions</span></div></div></div></section>
-<section id="capitol-equities" class="section"><div class="shell"><div class="eyebrow">Ongoing exhibition · Columbus, Ohio</div><h2 class="section-title">Capitol Equities</h2><div class="collection-details"><div><h3>Smith Brothers Hardware Building</h3><div class="feature-facts"><span>30 original paintings</span><span>Installed September 5, 2026</span></div><p>A large-format contemporary painting installation set within the historic industrial architecture of downtown Columbus. The multi-month exhibition is viewable during regular building hours.</p><div class="actions"><a class="btn" data-filter="Installation" href="#work">View exhibition photographs ↗</a><a class="btn secondary" href="https://davidasenecal.square.site/capitol-equities" target="_blank" rel="noopener noreferrer">Exhibition details ↗</a></div></div></div><noscript><p><a href="https://davidasenecal.square.site/capitol-equities">View installation photographs</a></p></noscript></div></section>
-<section id="woodland-collection" class="section"><div class="shell"><div class="eyebrow">Art &amp; environment · Delaware, Ohio</div><h2 class="section-title">The Woodland Spa Sanctuary</h2><div class="collection-details"><div><h3>A gallery experience rooted in travel, memory and restoration.</h3><p>In collaboration with The Woodland Spa Sanctuary, David has curated a collection of larger and mid-sized paintings for an intimate, restorative setting. The exhibition brings the material presence of contemporary art into a thoughtfully composed woodland retreat.</p><div class="actions"><a class="btn" data-filter="Woodland" href="#work">View Woodland collection ↗</a><a class="btn secondary" href="https://davidasenecal.square.site/the-woodland-spa-sanctuary" target="_blank" rel="noopener noreferrer">Explore the collaboration ↗</a><a class="btn secondary" href="https://thewoodlandspasanctuary.com/" target="_blank" rel="noopener noreferrer">Visit the sanctuary website ↗</a></div></div></div><noscript><p><a href="https://davidasenecal.square.site/the-woodland-spa-sanctuary">View the Woodland collection</a></p></noscript></div></section>
-<section id="exhibitions" class="section"><div class="shell"><div class="eyebrow">Exhibition history</div><h2 class="section-title">Recent presentations</h2><div class="exhi"><div class="year">2026 · Delaware, Ohio</div><div><h3>What's Kept in the Back</h3><p>Gallery 22 · multi-month exhibition</p></div></div><div class="exhi"><div class="year">2026 · Columbus, Ohio</div><div><h3>Smith Brothers Hardware</h3><p>Capitol Equities · ongoing exhibition installed September 5, 2026 · <a class="textlink" href="#capitol-equities">View installation ↗</a></p></div></div><div class="exhi"><div class="year">Selected commissions</div><div><h3>Greater Columbus Convention Center</h3><p>Historic mural commission</p></div></div></div></section>
+<section id="exhibition-menu" class="section"><div class="shell"><div class="eyebrow">Selected projects &amp; presentations</div><h2 class="section-title">Exhibitions</h2><div class="collection-links"><a class="collection-link" href="#capitol-equities"><span><strong>Capitol Equities</strong><small>Smith Brothers Hardware Building · Columbus, Ohio</small></span><span aria-hidden="true">→</span></a><a class="collection-link" href="#woodland-collection"><span><strong>The Woodland Spa Sanctuary</strong><small>Art in a restorative setting · Delaware, Ohio</small></span><span aria-hidden="true">→</span></a><a class="collection-link" href="#exhibitions"><span><strong>Exhibition history</strong><small>Selected exhibitions &amp; commissions</small></span><span aria-hidden="true">→</span></a></div></div></section>
+<section id="capitol-equities" class="section"><div class="shell"><a class="section-back" href="#exhibition-menu">← Exhibitions</a><div class="eyebrow">Ongoing exhibition · Columbus, Ohio</div><h2 class="section-title">Capitol Equities</h2><div class="collection-details"><div><h3>Smith Brothers Hardware Building</h3><div class="feature-facts"><span>30 original paintings</span><span>Installed September 5, 2026</span></div><p>A large-format contemporary painting installation set within the historic industrial architecture of downtown Columbus. The multi-month exhibition is viewable during regular building hours.</p><div class="actions"><a class="btn" data-filter="Installation" href="#work">View exhibition photographs ↗</a><a class="btn secondary" href="https://davidasenecal.square.site/capitol-equities" target="_blank" rel="noopener noreferrer">Exhibition details ↗</a></div></div></div><noscript><p><a href="https://davidasenecal.square.site/capitol-equities">View installation photographs</a></p></noscript></div></section>
+<section id="woodland-collection" class="section"><div class="shell"><a class="section-back" href="#exhibition-menu">← Exhibitions</a><div class="eyebrow">Art &amp; environment · Delaware, Ohio</div><h2 class="section-title">The Woodland Spa Sanctuary</h2><div class="collection-details"><div><h3>A gallery experience rooted in travel, memory and restoration.</h3><p>In collaboration with The Woodland Spa Sanctuary, David has curated a collection of larger and mid-sized paintings for an intimate, restorative setting. The exhibition brings the material presence of contemporary art into a thoughtfully composed woodland retreat.</p><div class="actions"><a class="btn" data-filter="Woodland" href="#work">View Woodland collection ↗</a><a class="btn secondary" href="https://davidasenecal.square.site/the-woodland-spa-sanctuary" target="_blank" rel="noopener noreferrer">Explore the collaboration ↗</a><a class="btn secondary" href="https://thewoodlandspasanctuary.com/" target="_blank" rel="noopener noreferrer">Visit the sanctuary website ↗</a></div></div></div><noscript><p><a href="https://davidasenecal.square.site/the-woodland-spa-sanctuary">View the Woodland collection</a></p></noscript></div></section>
+<section id="exhibitions" class="section"><div class="shell"><a class="section-back" href="#exhibition-menu">← Exhibitions</a><div class="eyebrow">Exhibition history</div><h2 class="section-title">Recent presentations</h2><div class="exhi"><div class="year">2026 · Delaware, Ohio</div><div><h3>What's Kept in the Back</h3><p>Gallery 22 · multi-month exhibition</p></div></div><div class="exhi"><div class="year">2026 · Columbus, Ohio</div><div><h3>Smith Brothers Hardware</h3><p>Capitol Equities · ongoing exhibition installed September 5, 2026 · <a class="textlink" href="#capitol-equities">View installation ↗</a></p></div></div><div class="exhi"><div class="year">Selected commissions</div><div><h3>Greater Columbus Convention Center</h3><p>Historic mural commission</p></div></div></div></section>
 <section id="interactive" class="section engine"><div class="shell"><div class="eyebrow">Interactive artwork · 2026</div><h2 class="section-title">Celestial &amp; Atomic Schematic Sigil Engine</h2><div class="feature"><a class="engine-preview" href="https://davidasenecal.github.io/Tri-Channel-Fourier-Epicycle-Animation-IOS-Photo-Export/index9.html" target="_blank" rel="noopener noreferrer" aria-label="Launch Celestial and Atomic Schematic Sigil Engine"><img class="feature-photo" src="https://0f46da52439b2393b4dc.cdn6.editmysite.com/uploads/b/0f46da52439b2393b4dc58e1839cc442ec91d1dcb97e9fb271014b1af0575cc2/IMG_8721_1797447857.png?width=1280&optimize=medium" alt="Original preview of the Celestial and Atomic Schematic Sigil Engine" loading="lazy"></a><div><h3>Generative &amp; archival instrument</h3><p>Explore the intersection of radio pulsar data, elemental geometry and the material language of painting. Compose and animate your own sigils, experiment with scale, motion and sound, and export the results.</p><div class="actions"><a class="btn" href="https://davidasenecal.github.io/Tri-Channel-Fourier-Epicycle-Animation-IOS-Photo-Export/index9.html" target="_blank" rel="noopener noreferrer">Launch interactive artwork ↗</a><a class="btn secondary" href="https://davidasenecal.square.site/celestial-and-atomic-schematic-sigil-engine" target="_blank" rel="noopener noreferrer">About the engine ↗</a></div></div></div></div></section>
 <section id="contact" class="contact"><div class="eyebrow">Inquiries &amp; commissions</div><h2 class="section-title">Begin a conversation.</h2><p>For artwork availability, exhibition inquiries, or commissioned paintings, use your preferred contact channel. You can copy a ready-made inquiry below.</p><button class="btn" id="copyInquiry" type="button">Copy inquiry text ↗</button><div class="notice" id="notice" aria-live="polite"></div></section>
-</main><footer><div class="shell foot"><span>© <span id="year">2026</span> David Senecal</span><span>Contemporary painting / Delaware, Ohio</span><a href="#home">Back to top ↑</a></div></footer>
+</main><footer><div class="shell foot"><span>© <span id="year">2026</span> David Senecal</span><span>Contemporary painting / Delaware, Ohio</span><a href="#home">Home ↑</a></div></footer>
 <script>
 (function(){'use strict';document.getElementById('year').textContent=String(new Date().getFullYear());var button=document.getElementById('copyInquiry'),notice=document.getElementById('notice');button.addEventListener('click',async function(){var message='Hello David, I am interested in your artwork. Please let me know about availability and commissions. Thank you.';try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(message)}else{var t=document.createElement('textarea');t.value=message;t.style.position='absolute';t.style.left='-9999px';document.body.appendChild(t);t.select();if(!document.execCommand('copy'))throw Error('Copy unavailable');t.remove()}notice.textContent='Inquiry copied. Paste it into your email or message.'}catch(e){notice.textContent='Copy unavailable in this browser. Message: '+message}})})();
 </script>
@@ -160,14 +253,9 @@ const sketches=["IMG_0962_1775343920","IMG_6611_Original_1775454150","IMG_3255_1
 const installation=["IMG_5167_1789397521","IMG_5135_1789406491","IMG_5132_1789406486","IMG_5144_1789406488","IMG_5149_1789406489","IMG_5138_1789406491","IMG_5150_1789406490","IMG_5174_1789406490","IMG_5180_1789406490"].map((id,i)=>({category:'Installation',title:'Smith Brothers Hardware · View '+(i+1),caption:'Capitol Equities exhibition · Columbus, Ohio',base:photoBase,id,fullWidth:2400}));
 const woodland=["IMG_9968_1773772659","IMG_9966_1773772654","IMG_9967_1773772661","IMG_9965_1773772662","IMG_0051_1773772801","IMG_0053_1773772801","IMG_0052_1773772802","PXL_20231013_224037029~5%2520Edited%20Edited_1797790330"].map((id,i)=>({category:'Woodland',title:'Woodland collection · View '+(i+1),caption:'The Woodland Spa Sanctuary · Delaware, Ohio',base:photoBase,id,fullWidth:2400}));
 const url=(item,width)=>item.base+item.id+'.jpeg?width='+width+'&optimize=medium';
-const nav=document.getElementById('mainNav'),menu=document.getElementById('menuToggle'),groups=[...nav.querySelectorAll('details')],header=document.querySelector('header');
-const closeNav=()=>{groups.forEach(g=>g.open=false);nav.classList.remove('is-open');menu.setAttribute('aria-expanded','false')};
+const nav=document.getElementById('mainNav'),header=document.querySelector('header');
 const syncHeader=()=>document.documentElement.style.setProperty('--header-offset',(header.getBoundingClientRect().height+12)+'px');
-menu.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');menu.setAttribute('aria-expanded',String(open));if(!open)groups.forEach(g=>g.open=false);syncHeader()});
-groups.forEach(g=>g.addEventListener('toggle',()=>{if(g.open)groups.forEach(other=>{if(other!==g)other.open=false});syncHeader()}));
-document.addEventListener('click',e=>{if(!header.contains(e.target))closeNav()});
-window.addEventListener('resize',()=>{if(window.innerWidth>800){nav.classList.remove('is-open');menu.setAttribute('aria-expanded','false')}syncHeader()});
-if('ResizeObserver' in window)new ResizeObserver(syncHeader).observe(header);syncHeader();
+window.addEventListener('resize',syncHeader);if('ResizeObserver' in window)new ResizeObserver(syncHeader).observe(header);syncHeader();
 const filters=[...document.querySelectorAll('[data-gallery-filter]')],status=document.getElementById('galleryStatus'),jump=document.getElementById('jumpImage'),strip=document.getElementById('thumbnailStrip');
 const mainImage=document.getElementById('mainImage'),mainError=document.getElementById('mainError'),mainTitle=document.getElementById('mainTitle'),mainMeta=document.getElementById('mainMeta'),mainButton=document.getElementById('mainImageButton'),fullscreen=document.getElementById('fullscreenButton');
 const dialog=document.getElementById('artLightbox'),large=document.getElementById('largeImage'),largeError=document.getElementById('largeError'),largeTitle=document.getElementById('largeTitle'),largeMeta=document.getElementById('largeMeta'),position=document.getElementById('imagePosition'),stage=document.getElementById('imageStage');
@@ -192,17 +280,50 @@ function showIndex(index,focusIndex){
 }
 function setFilter(value){if(!collections[value])return;category=value;viewList=collections[value];jump.replaceChildren();viewList.forEach((item,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=(i+1)+'. '+item.title;jump.append(option)});filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.galleryFilter===category)));showIndex(0)}
 function step(n){showIndex(viewIndex+n)}
-filters.forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.galleryFilter)));jump.addEventListener('change',()=>showIndex(Number(jump.value)));
+filters.forEach(b=>b.addEventListener('click',()=>{setFilter(b.dataset.galleryFilter);if(activeView==='work')history.replaceState(null,'','#work/'+b.dataset.galleryFilter)}));jump.addEventListener('change',()=>showIndex(Number(jump.value)));
 document.getElementById('mainPrev').addEventListener('click',()=>step(-1));document.getElementById('mainNext').addEventListener('click',()=>step(1));
 function openViewer(trigger){returnFocus=trigger;paintViewer();if(!dialog.open){priorOverflow=document.body.style.overflow;document.body.style.overflow='hidden';dialog.showModal()}document.getElementById('closeViewer').focus()}
 mainButton.addEventListener('click',()=>{if(Date.now()>suppressClickUntil)openViewer(mainButton)});fullscreen.addEventListener('click',()=>openViewer(fullscreen));
-document.querySelectorAll('a[data-filter]').forEach(a=>a.addEventListener('click',()=>{setFilter(a.dataset.filter);closeNav();syncHeader()}));
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{closeNav();syncHeader()}));document.querySelector('.brand').addEventListener('click',closeNav);
+
 document.getElementById('prevImage').addEventListener('click',()=>step(-1));document.getElementById('nextImage').addEventListener('click',()=>step(1));document.getElementById('closeViewer').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{document.body.style.overflow=priorOverflow;returnFocus?.focus({preventScroll:true})});
 function arrowKeys(e){if(e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}else if(e.key==='ArrowRight'){e.preventDefault();step(1)}}
-dialog.addEventListener('keydown',arrowKeys);document.getElementById('artViewer').addEventListener('keydown',arrowKeys);window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open)closeNav()});
+dialog.addEventListener('keydown',arrowKeys);document.getElementById('artViewer').addEventListener('keydown',arrowKeys);
 function enableSwipe(target){let start=null;target.addEventListener('touchstart',e=>{start=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});target.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start[0],dy=t.clientY-start[1];start=null;if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy)){suppressClickUntil=Date.now()+350;step(dx<0?1:-1)}},{passive:true});target.addEventListener('touchcancel',()=>{start=null})}
-enableSwipe(mainButton);enableSwipe(stage);setFilter('Paintings');
+enableSwipe(mainButton);enableSwipe(stage);
+/* On-demand page navigation. All panels remain available without JavaScript. */
+const panels=[...document.querySelectorAll('main > section')],pages=new Map(panels.map(p=>[p.id,p]));
+const navLinks=[...nav.querySelectorAll('a')];
+const exhibitionViews=new Set(['exhibition-menu','capitol-equities','woodland-collection','exhibitions']);
+const titles={home:'Home',work:'Gallery','exhibition-menu':'Exhibitions',about:'About','capitol-equities':'Capitol Equities','woodland-collection':'Woodland Spa Sanctuary',exhibitions:'Exhibition History',interactive:'Interactive Artwork',contact:'Contact'};
+let activeView='',galleryInitialized=false;
+function readRoute(fragment=location.hash){
+ let [id,selection]=fragment.slice(1).split('/');
+ if(id==='ideas')return {id:'work',selection:null,ideas:true};
+ if(!pages.has(id))id='home';
+ return {id,selection:collections[selection]?selection:null,ideas:false};
+}
+function showRoute({focus=false,scroll=true}={}){
+ const route=readRoute(),changed=activeView!==route.id;activeView=route.id;
+ panels.forEach(p=>{p.hidden=p.id!==route.id});
+ navLinks.forEach(a=>{const match=a.getAttribute('href')==='#'+route.id||(exhibitionViews.has(route.id)&&a.getAttribute('href')==='#exhibition-menu');if(match)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(route.id==='work'){
+  if(!galleryInitialized||route.selection&&route.selection!==category){setFilter(route.selection||'Paintings');galleryInitialized=true}
+  if(route.ideas)document.getElementById('ideas').open=true;
+ }
+ document.title=route.id==='home'?'David Senecal | Contemporary Artist':titles[route.id]+' | David Senecal';
+ if(scroll&&changed)window.scrollTo({top:0,behavior:'instant'});
+ if(focus&&changed){const heading=pages.get(route.id).querySelector('h1,h2');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}}
+ if(route.ideas)document.getElementById('ideas').scrollIntoView({block:'start'});
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest?.('a[href^="#"]');if(!a||e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ const href=a.getAttribute('href');const target=readRoute(href);if(href!=='#home'&&!pages.has(href.slice(1).split('/')[0])&&href!=='#ideas')return;
+ e.preventDefault();const next=a.dataset.filter&&target.id==='work'?'#work/'+a.dataset.filter:href;
+ if(location.hash!==next)history.pushState(null,'',next);
+ showRoute({focus:true});
+});
+window.addEventListener('popstate',()=>showRoute());window.addEventListener('hashchange',()=>showRoute());
+showRoute({scroll:false});
 })();
 </script>
 </body>

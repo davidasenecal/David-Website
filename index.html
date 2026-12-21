@@ -328,7 +328,7 @@
     #work .section-head .eyebrow,#work #galleryIntro{display:none}
     #work .section-head .section-title{font-size:clamp(21px,3vw,32px);margin:0}
     #work .ideas{background:transparent;box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:0;margin-top:2px}
-    #work .ideas summary{font:normal 13px/1.5 Arial,Helvetica,sans-serif;color:var(--muted);padding:12px 0}
+    #work .ideas>summary{font:normal 13px/1.5 Arial,Helvetica,sans-serif;color:var(--paper);padding:12px 0}
     body.section-mode #work .viewer{padding:0}
     body.section-mode #work .viewer-image-button{height:clamp(260px,40vw,465px)}
     @media(max-width:600px){
@@ -358,7 +358,7 @@
     #about .about-copy>p:first-child{margin:0 0 20px}
     #about .about-disclosure{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;margin:2px 0 0;padding:0}
     #about .about-disclosure:last-of-type{border-bottom:1px solid var(--line)}
-    #about .about-disclosure summary{cursor:pointer;min-height:44px;padding:12px 0;font:normal 13px/1.5 Arial,Helvetica,sans-serif;color:var(--muted)}
+    #about .about-disclosure>summary{cursor:pointer;min-height:44px;padding:12px 0;font:normal 13px/1.5 Arial,Helvetica,sans-serif;color:var(--paper)}
     #about .about-disclosure summary::marker{color:var(--accent)}
     #about .about-year{color:inherit;font:inherit;white-space:nowrap}
     #about .about-disclosure-content{margin:4px 0 22px;border-left:1px solid var(--line);padding:0 0 0 18px}
@@ -379,24 +379,24 @@
     #mainNav a:not([aria-current="page"]):not(:hover){background:var(--charcoal)}
     .collection-link{background:var(--charcoal);border-color:var(--charcoal-line)}
     .collection-link:hover{background:var(--charcoal-hover);border-color:var(--accent)}
-    #about .about-disclosure summary:hover,#about .about-disclosure summary:focus-visible{color:var(--accent)}
+    #about .about-disclosure>summary:hover,#about .about-disclosure>summary:focus-visible{color:var(--paper)}
     #about .about-explore{display:flex;justify-content:center;text-align:center;padding-top:16px}
     #about .about-explore-link{justify-content:center;text-align:center;flex-wrap:wrap;gap:5px}
     #work .viewer-browse{background:var(--charcoal-soft);border:1px solid var(--charcoal-line);border-radius:8px;padding:0 12px}
 
   
     /* Nested works-on-demand disclosures, shared by Gallery and About. */
-    :is(#about,#work) .idea-subcategories{display:grid;gap:9px;margin:0 0 16px;padding:2px 0 0 12px;min-width:0}
-    :is(#about,#work) .idea-subcategory{border-left:1px solid var(--line);padding:0 0 0 14px;min-width:0}
-    :is(#about,#work) .idea-subcategory>summary{position:relative;display:block;list-style:none;padding:10px 24px 10px 0;min-height:44px;cursor:pointer;font:normal 13px/1.5 Arial,Helvetica,sans-serif;color:var(--muted)}
-    :is(#about,#work) .idea-subcategory>summary::-webkit-details-marker{display:none}
-    :is(#about,#work) .idea-subcategory>summary::after{content:"▸";position:absolute;right:4px;top:50%;transform:translateY(-50%);font:normal 16px/1 Arial,Helvetica,sans-serif;color:var(--accent)}
-    :is(#about,#work) .idea-subcategory[open]>summary::after{content:"▾"}
-    :is(#about,#work) .idea-type{display:block;color:var(--accent);font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px}
-    :is(#about,#work) .idea-title{display:block;color:var(--paper);font:normal clamp(19px,2vw,23px)/1.25 var(--serif)}
-    :is(#about,#work) .idea-subcategory>summary:hover .idea-title,:is(#about,#work) .idea-subcategory>summary:focus-visible .idea-title{color:var(--accent)}
-    :is(#about,#work) .idea-subcategory>.idea-description{color:#a7a69b;font:normal 13px/1.6 Arial,Helvetica,sans-serif;margin:0;padding:0 24px 13px 0}
-    @media(max-width:550px){:is(#about,#work) .idea-subcategories{gap:7px;padding-left:7px}:is(#about,#work) .idea-subcategory{padding-left:12px}}
+    :is(#about,#work,#interactive) .idea-subcategories{display:grid;gap:9px;margin:0 0 16px;padding:2px 0 0 12px;min-width:0}
+    :is(#about,#work,#interactive) .idea-subcategory{border-left:1px solid var(--line);padding:0 0 0 14px;min-width:0}
+    :is(#about,#work,#interactive) .idea-subcategory>summary{position:relative;display:block;list-style:none;padding:10px 24px 10px 0;min-height:44px;cursor:pointer;font:normal 13px/1.5 Arial,Helvetica,sans-serif;color:var(--muted)}
+    :is(#about,#work,#interactive) .idea-subcategory>summary::-webkit-details-marker{display:none}
+    :is(#about,#work,#interactive) .idea-subcategory>summary::after{content:"▸";position:absolute;right:4px;top:50%;transform:translateY(-50%);font:normal 16px/1 Arial,Helvetica,sans-serif;color:var(--accent)}
+    :is(#about,#work,#interactive) .idea-subcategory[open]>summary::after{content:"▾"}
+    :is(#about,#work,#interactive) .idea-type{display:block;color:var(--accent);font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px}
+    :is(#about,#work,#interactive) .idea-title{display:block;color:var(--paper);font:normal clamp(19px,2vw,23px)/1.25 var(--serif)}
+    :is(#about,#work,#interactive) .idea-subcategory>summary:hover .idea-title,:is(#about,#work,#interactive) .idea-subcategory>summary:focus-visible .idea-title,:is(#about,#work,#interactive) .idea-subcategory[open]>summary .idea-title{color:var(--paper)}
+    :is(#about,#work,#interactive) .idea-subcategory>.idea-description{color:#a7a69b;font:normal 13px/1.6 Arial,Helvetica,sans-serif;margin:0;padding:0 24px 13px 0}
+    @media(max-width:550px){:is(#about,#work,#interactive) .idea-subcategories{gap:7px;padding-left:7px}:is(#about,#work,#interactive) .idea-subcategory{padding-left:12px}}
 
     /* Artwork-led homepage: an immersive viewport-scaled masthead and quiet footer. */
     .hero-banner{height:clamp(500px,70vh,900px);height:clamp(500px,70svh,900px)}
@@ -419,6 +419,14 @@
       .hero-banner{height:clamp(230px,70vh,520px);height:clamp(230px,70svh,520px)}
     }
     @media(prefers-reduced-motion:reduce){.hero-banner .hero-banner-image{transition:none}}
+
+    /* Engine overview and direct launch action share the Works & Ideas row styling. */
+    #interactive .engine-subcategories{margin:0;padding:0;gap:12px;align-self:center}
+    #interactive .engine-more{display:inline-flex;align-items:center;gap:5px;padding:0 0 10px;min-height:36px;color:var(--accent);font-size:13px}
+    #interactive .engine-more:hover,#interactive .engine-more:focus-visible{text-decoration:underline}
+    #interactive .engine-launch-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:12px 24px 12px 0;color:var(--paper)}
+    #interactive .engine-launch-row:hover .idea-title,#interactive .engine-launch-row:focus-visible .idea-title{color:var(--paper)}
+    #interactive .engine-launch-arrow{position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:16px;line-height:1}
 </style>
 </head>
 <body>
@@ -443,7 +451,7 @@
 <section id="hilton-high-street" class="section"><div class="shell"><a class="section-back" href="#exhibition-menu">← Exhibitions</a><div class="eyebrow">Installation · Columbus, Ohio</div><h2 class="section-title">Hilton on High Street</h2><div class="collection-details"><div><p>Selected photographs of paintings installed within the hotel’s interior.</p><div class="actions"><a class="btn" href="https://photos.app.goo.gl/SK7rPWtsLJN1XpHh8" target="_blank" rel="noopener noreferrer">View installation album ↗︎</a></div></div></div></div></section>
 <section id="zanesville-museum" class="section"><div class="shell"><a class="section-back" href="#exhibition-menu">← Exhibitions</a><div class="eyebrow">Group exhibition · Zanesville, Ohio</div><h2 class="section-title">73rd Ohio Annual Exhibition</h2><div class="collection-details"><div><h3>Zanesville Museum of Art</h3><div class="feature-facts"><span>2018</span></div><p>Photographs from the exhibition archive, including David Senecal with his painting, installation views and the reception.</p><div class="actions"><a class="btn" href="#zanesville-museum/photos">View exhibition photographs ↗︎</a><a class="btn secondary" href="https://photos.app.goo.gl/xy7a8cTUtJ5ckEwr9" target="_blank" rel="noopener noreferrer">Complete photo and video album ↗︎</a></div></div></div></div></section>
 <section id="exhibitions" class="section"><div class="shell"><a class="section-back" href="#exhibition-menu">← Exhibitions</a><div class="eyebrow">Exhibition history</div><h2 class="section-title">Selected presentations</h2><div class="exhi"><div class="year">2026 · Delaware, Ohio</div><div><h3>What's Kept in the Back</h3><p>Gallery 22 · multi-month exhibition</p></div></div><div class="exhi"><div class="year">2026 · Columbus, Ohio</div><div><h3>Smith Brothers Hardware</h3><p>Capitol Equities · ongoing exhibition installed September 5, 2026 · <a class="textlink" href="#capitol-equities">View installation ↗</a></p></div></div><div class="exhi"><div class="year">2025 · Columbus, Ohio</div><div><h3>A Common Thread</h3><p>Ohio Arts Council’s Riffe Gallery · July 26–October 3, 2025 · <a class="textlink" href="#riffe-gallery">View exhibition ↗︎</a></p></div></div><div class="exhi"><div class="year">2018 · Zanesville, Ohio</div><div><h3>73rd Ohio Annual Exhibition</h3><p>Zanesville Museum of Art · <a class="textlink" href="#zanesville-museum">View exhibition ↗︎</a></p></div></div><div class="exhi"><div class="year">Columbus, Ohio</div><div><h3>Hilton on High Street</h3><p><a class="textlink" href="#hilton-high-street">View installation ↗︎</a></p></div></div><div class="exhi"><div class="year">Selected commissions</div><div><h3>Greater Columbus Convention Center</h3><p>Historic mural commission</p></div></div></div></section>
-<section id="interactive" class="section engine"><div class="shell"><div class="eyebrow">Interactive artwork · 2026</div><h2 class="section-title">Celestial &amp; Atomic Schematic Sigil Engine</h2><div class="feature"><a class="engine-preview" href="https://davidasenecal.github.io/Tri-Channel-Fourier-Epicycle-Animation-IOS-Photo-Export/index9.html" target="_blank" rel="noopener noreferrer" aria-label="Launch Celestial and Atomic Schematic Sigil Engine"><img class="feature-photo" src="https://0f46da52439b2393b4dc.cdn6.editmysite.com/uploads/b/0f46da52439b2393b4dc58e1839cc442ec91d1dcb97e9fb271014b1af0575cc2/IMG_8721_1797447857.png?width=1280&optimize=medium" alt="Original preview of the Celestial and Atomic Schematic Sigil Engine" loading="lazy"></a><div><h3>Generative &amp; archival instrument</h3><p>Explore the intersection of radio pulsar data, elemental geometry and the material language of painting. Compose and animate your own sigils, experiment with scale, motion and sound, and export the results.</p><div class="actions"><a class="btn" href="https://davidasenecal.github.io/Tri-Channel-Fourier-Epicycle-Animation-IOS-Photo-Export/index9.html" target="_blank" rel="noopener noreferrer">Launch interactive artwork ↗</a><a class="btn secondary" href="https://davidasenecal.square.site/celestial-and-atomic-schematic-sigil-engine" target="_blank" rel="noopener noreferrer">About the engine ↗</a></div></div></div></div></section>
+<section id="interactive" class="section engine"><div class="shell"><div class="eyebrow">Interactive artwork · 2026</div><h2 class="section-title">Celestial &amp; Atomic Schematic Sigil Engine</h2><div class="feature"><a class="engine-preview" href="https://davidasenecal.github.io/Tri-Channel-Fourier-Epicycle-Animation-IOS-Photo-Export/index9.html" target="_blank" rel="noopener noreferrer" aria-label="Launch Celestial and Atomic Schematic Sigil Engine"><img class="feature-photo" src="https://0f46da52439b2393b4dc.cdn6.editmysite.com/uploads/b/0f46da52439b2393b4dc58e1839cc442ec91d1dcb97e9fb271014b1af0575cc2/IMG_8721_1797447857.png?width=1280&optimize=medium" alt="Original preview of the Celestial and Atomic Schematic Sigil Engine" loading="lazy"></a><div class="idea-subcategories engine-subcategories"><details class="idea-subcategory" id="aboutEngine"><summary><span class="idea-type">Generative &amp; archival instrument</span><span class="idea-title">About the Engine</span></summary><p class="idea-description">Explore the intersection of radio pulsar data, elemental geometry and the material language of painting. Compose and animate your own sigils, experiment with scale, motion and sound, and export the results.</p><a class="engine-more" href="https://davidasenecal.square.site/celestial-and-atomic-schematic-sigil-engine" target="_blank" rel="noopener noreferrer">Explore further <span aria-hidden="true">↗</span></a></details><div class="idea-subcategory"><a class="engine-launch-row" href="https://davidasenecal.github.io/Tri-Channel-Fourier-Epicycle-Animation-IOS-Photo-Export/index9.html" target="_blank" rel="noopener noreferrer"><span class="idea-title">Launch Interactive Artwork</span><span class="engine-launch-arrow" aria-hidden="true">↗</span></a></div></div></div></div></section>
 <section id="contact" class="contact"><div class="eyebrow">Inquiries &amp; commissions</div><h2 class="section-title">Begin a conversation.</h2><p>For artwork availability, exhibition inquiries, or commissioned paintings, you can copy a ready-made inquiry below.</p><p class="curatorial-contact">For curatorial assistance or personalized recommendations, contact <a href="mailto:curator@saatchiart.com">curator@saatchiart.com</a>.</p><button class="btn" id="copyInquiry" type="button">Copy inquiry text ↗</button><div class="notice" id="notice" aria-live="polite"></div></section>
 </main><footer><div class="shell foot"><span>© <span id="year">2026</span> David Senecal</span><span>Contemporary painting / Delaware, Ohio</span><a href="#home">Home ↑</a></div></footer>
 <script>
@@ -545,7 +553,7 @@ function initHeroSlideshow(){
  const layers=[document.getElementById('heroImageA'),document.getElementById('heroImageB')];
  const heroCaption=document.getElementById('heroCaptionText'),playback=document.getElementById('heroPlayback');
  if(!masthead||layers.some(layer=>!layer)||!heroCaption||!playback)return {sync(){}};
- const featured=['New Fires of Autumn','The Pyro-Geometric Accord','Heir Inherent','Isakikaba','092022'];
+ const featured=["New Fires of Autumn","120618 (Curve)","The Pyro-Geometric Accord","032823 (General Composition Plate)","Heir Inherent","090223","Isakikaba","Past Suffering As a Source of Empathy","092022","022625 (RISE)","Insurrection Against Solar Dominance","071322","042218","061822","081218","030920","051918"];
  const slides=[{src:layers[0].getAttribute('src'),title:'Infinity Provision',caption:heroCaption.textContent},
   ...featured.map(title=>paintings.find(item=>item.title===title)).filter(Boolean).map(item=>({
    src:url(item,item.fullWidth||1280),title:item.title,caption:item.title+(item.caption?' · '+item.caption:'')

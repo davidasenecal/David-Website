@@ -300,6 +300,47 @@
     @keyframes gallery-fade-in{from{opacity:.3}to{opacity:1}}
     @media(prefers-reduced-motion:reduce){.image-fade-ghost{display:none!important}.image-fade-in{animation:none!important}}
 
+  
+    /* Artwork-first gallery: secondary browsing tools are available on demand. */
+    #work .viewer{background:transparent;border:0;box-shadow:none;padding:0}
+    #work .viewer-stage{background:transparent;border:0;gap:3px;padding:0;grid-template-columns:44px minmax(0,1fr) 44px}
+    #work .viewer-image-button{height:clamp(260px,40vw,465px)}
+    #work .viewer-arrow{background:transparent;border:0;min-width:44px;min-height:44px;color:var(--muted)}
+    #work .viewer-arrow:hover,#work .viewer-arrow:focus-visible{color:var(--accent);background:rgba(241,238,231,.05)}
+    #work .viewer-caption{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;padding:14px 0 12px}
+    #work .viewer-caption h3{font-size:clamp(21px,3vw,29px);margin-bottom:4px}
+    #work .viewer-caption-tools{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+    #work .viewer-caption .fullscreen-link{border:0;background:transparent;color:var(--muted);font-size:11px;text-transform:none;letter-spacing:0;font-weight:400;padding:5px 0;min-height:30px}
+    #work .viewer-caption .fullscreen-link:hover,#work .viewer-caption .fullscreen-link:focus-visible{color:var(--accent)}
+    #work #galleryFilters{display:grid;grid-template-columns:1.38fr .78fr .95fr .77fr 1fr;gap:5px;margin:0 0 10px;max-width:650px}
+    #work #galleryFilters .filter{font-size:12px;letter-spacing:0;text-transform:none;min-height:42px;padding:8px 3px;white-space:nowrap;border-radius:7px;background:transparent;color:var(--muted);border-color:transparent}
+    #work #galleryFilters .filter[aria-pressed="true"]{color:var(--accent);background:rgba(214,167,106,.08);border-color:rgba(214,167,106,.35);font-weight:700}
+    #work #galleryFilters .filter:hover,#work #galleryFilters .filter:focus-visible{color:var(--accent);border-color:var(--line)}
+    #work .viewer-browse{border-top:1px solid var(--line);margin:2px 0 0;padding:0}
+    #work .viewer-browse summary{color:var(--muted);font-size:12px;cursor:pointer;padding:12px 0;min-height:42px}
+    #work .viewer-browse summary::marker{color:var(--accent)}
+    #work .viewer-browse[open] summary{color:var(--paper)}
+    #work .viewer-browse .viewer-selector{margin:4px 0 10px}
+    #work .viewer-browse .viewer-thumbs{border-top:0;padding:0 0 10px}
+    #work .viewer-browse .viewer-thumb[aria-current="true"]{box-shadow:none;border-width:1px;padding:5px}
+    #work .section-head{margin-bottom:8px}
+    #work .section-head .eyebrow,#work #galleryIntro{display:none}
+    #work .section-head .section-title{font-size:clamp(21px,3vw,32px);margin:0}
+    #work .ideas{background:transparent;box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:0;margin-top:2px}
+    #work .ideas summary{font:normal 13px/1.5 Arial,Helvetica,sans-serif;color:var(--muted);padding:12px 0}
+    body.section-mode #work .viewer{padding:0}
+    body.section-mode #work .viewer-image-button{height:clamp(260px,40vw,465px)}
+    @media(max-width:600px){
+      #work .viewer-stage{grid-template-columns:36px minmax(0,1fr) 36px;gap:2px}
+      #work .viewer-arrow{min-width:36px;font-size:20px}
+      body.section-mode #work .viewer-image-button{height:clamp(220px,65vw,330px)}
+      #work .viewer-caption{gap:8px;padding:12px 0 10px}
+      #work .viewer-caption h3{font-size:21px}
+      #work #galleryFilters{gap:2px;margin-bottom:8px}
+      #work #galleryFilters .filter{font-size:clamp(10px,2.65vw,12px);padding:7px 1px;min-height:42px}
+      #work .viewer-browse .viewer-thumb[aria-current="true"]{padding:2px}
+    }
+
   </style>
 </head>
 <body>
@@ -309,11 +350,11 @@
 <section id="home" class="shell home-intro"><div class="home-intro-content"><div><p>Painting as excavation. Layered materials, charged surfaces, symbolic structures, and the traces that endure beneath what is visible.</p></div></div></section>
 <section id="work" class="section"><div class="shell"><a id="galleryExhibitionBack" class="section-back" href="#exhibition-menu" hidden>← Exhibition details</a><div class="section-head"><div><div id="galleryEyebrow" class="eyebrow">Selected artwork</div><h2 id="galleryHeading" class="section-title">Gallery</h2></div><p id="galleryIntro">Browse paintings and sketches. Tap an image to enlarge it.</p></div>
 <div class="viewer" id="artViewer" aria-label="Artwork collection viewer">
+<div class="viewer-stage" id="viewerStage"><button class="viewer-arrow" id="mainPrev" aria-label="Previous artwork" type="button">←</button><button class="viewer-image-button" type="button" id="mainImageButton" aria-label="Enlarge artwork"><img id="mainImage" alt=""><span class="image-error" id="mainError" hidden>Image unavailable.</span></button><button class="viewer-arrow" id="mainNext" aria-label="Next artwork" type="button">→</button></div>
+<div class="viewer-caption"><div><h3 id="mainTitle"></h3><p id="mainMeta"></p></div><div class="viewer-caption-tools"><span class="viewer-count" id="galleryStatus" role="status"></span><button class="fullscreen-link" id="fullscreenButton" type="button">Full screen</button></div></div>
 <div class="filters" id="galleryFilters" role="group" aria-label="Choose a collection">
 <button class="filter" type="button" data-gallery-filter="Paintings" aria-pressed="true">All paintings</button><button class="filter" type="button" data-gallery-filter="Small" aria-pressed="false">Small</button><button class="filter" type="button" data-gallery-filter="Medium" aria-pressed="false">Medium</button><button class="filter" type="button" data-gallery-filter="Large" aria-pressed="false">Large</button><button class="filter" type="button" data-gallery-filter="Sketches" aria-pressed="false">Sketches</button></div>
-<div class="viewer-selector"><label for="jumpImage"><span>Go to image</span><select id="jumpImage" aria-label="Go to artwork"></select></label><span class="viewer-count" id="galleryStatus" role="status"></span></div>
-<div class="viewer-stage" id="viewerStage"><button class="viewer-arrow" id="mainPrev" aria-label="Previous artwork" type="button">←</button><button class="viewer-image-button" type="button" id="mainImageButton" aria-label="Enlarge artwork"><img id="mainImage" alt=""><span class="image-error" id="mainError" hidden>Image unavailable.</span></button><button class="viewer-arrow" id="mainNext" aria-label="Next artwork" type="button">→</button></div>
-<div class="viewer-caption"><div><h3 id="mainTitle"></h3><p id="mainMeta"></p></div><button class="fullscreen-link" id="fullscreenButton" type="button">Full screen ↗</button></div><div class="viewer-thumbs" id="thumbnailStrip" aria-label="Nearby artwork thumbnails"></div></div>
+<details class="viewer-browse" id="browseArtworks"><summary>Browse artworks</summary><div class="viewer-selector"><label for="jumpImage"><span>Go to image</span><select id="jumpImage" aria-label="Go to artwork"></select></label></div><div class="viewer-thumbs" id="thumbnailStrip" aria-label="Nearby artwork thumbnails"></div></details></div>
 <noscript><p>Browse the original <a href="https://davidasenecal.square.site/gallery">painting gallery</a> and <a href="https://davidasenecal.square.site/sketches">sketches</a>.</p></noscript>
 <details class="ideas" id="ideas"><summary>Works &amp; ideas</summary><div class="cards"><article class="card"><div class="tag">Painting series</div><h4>Hidden Layers</h4><p>Ritual imagery, archaeology, and the sacrifice of painting layers.</p></article><article class="card"><div class="tag">Five-panel project</div><h4>Paranoid Cosmology</h4><p>Material tensions of ash, resin, gold, dust, and synthetic surfaces.</p></article><article class="card"><div class="tag">Continuing inquiry</div><h4>Hybrid Topography</h4><p>A developing title and framework for layered terrain and perception.</p></article></div></details></div></section>
 <section id="about" class="section"><div class="shell about"><div><div class="eyebrow">Artist statement</div><h2 class="section-title">What stays<br>beneath.</h2></div><div><p>David Senecal is a contemporary visual artist based in Delaware, Ohio. His practice explores the accumulation and removal of painted layers, finding meaning in what becomes concealed, exposed, or transformed.</p><p>From tactile surfaces to ritual and symbolic structures, the work approaches painting as a material record: part construction, part excavation, part memory.</p><div class="rule"></div><div class="fact"><strong>Location</strong><span>Delaware, Ohio</span></div><div class="fact"><strong>Education</strong><span>Michigan State University, BA, 1998</span></div><div class="fact"><strong>Development</strong><span>Further artistic development in Girona, Spain</span></div><div class="fact"><strong>Practice</strong><span>Painting · mixed media · commissions</span></div></div></div></section>

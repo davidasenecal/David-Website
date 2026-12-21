@@ -397,10 +397,32 @@
     :is(#about,#work) .idea-subcategory>summary:hover .idea-title,:is(#about,#work) .idea-subcategory>summary:focus-visible .idea-title{color:var(--accent)}
     :is(#about,#work) .idea-subcategory>.idea-description{color:#a7a69b;font:normal 13px/1.6 Arial,Helvetica,sans-serif;margin:0;padding:0 24px 13px 0}
     @media(max-width:550px){:is(#about,#work) .idea-subcategories{gap:7px;padding-left:7px}:is(#about,#work) .idea-subcategory{padding-left:12px}}
+
+    /* Artwork-led homepage: an immersive viewport-scaled masthead and quiet footer. */
+    .hero-banner{height:clamp(500px,70vh,900px);height:clamp(500px,70svh,900px)}
+    .hero-banner .hero-banner-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 47%;opacity:0;z-index:0;transition:opacity 800ms ease-in-out}
+    .hero-banner .hero-banner-image.hero-image-visible{opacity:1}
+    .hero-banner-overlay{z-index:2;pointer-events:none}
+    .hero-masthead .hero-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;padding:6px 0}
+    #heroCaptionText{min-width:0;flex:1}
+    .hero-playback{min-width:44px;min-height:44px;flex:0 0 auto;border:0;border-radius:6px;background:transparent;color:var(--muted);font:normal 11px/1.4 Arial,Helvetica,sans-serif;cursor:pointer;padding:4px 0 4px 8px}
+    .hero-playback:hover,.hero-playback:focus-visible{color:var(--accent)}
+    body:not(.section-mode) .topbar{padding:clamp(18px,2.4vw,30px) 0;gap:clamp(24px,3vw,34px)}
+    body:not(.section-mode) .brand-identity{gap:10px}
+    footer{color:#808477}
+    footer a:hover,footer a:focus-visible{color:var(--accent)}
+    @media(max-width:800px){
+      .hero-banner{height:clamp(360px,70vh,780px);height:clamp(360px,70svh,780px)}
+      .hero-masthead .hero-caption{min-height:54px;padding:5px 0}
+    }
+    @media(max-width:800px) and (orientation:landscape){
+      .hero-banner{height:clamp(230px,70vh,520px);height:clamp(230px,70svh,520px)}
+    }
+    @media(prefers-reduced-motion:reduce){.hero-banner .hero-banner-image{transition:none}}
 </style>
 </head>
 <body>
-<figure class="hero-masthead" id="heroMasthead"><div class="hero-banner" id="heroBanner"><img class="hero-banner-image" src="https://155182129.cdn6.editmysite.com/uploads/1/5/5/1/155182129/PSLK5NDLVZKYVUWAFSETQPWB.jpeg?width=1280&optimize=medium" alt="Infinity Provision by David Senecal" fetchpriority="high"><div class="hero-banner-overlay"><div class="shell hero-banner-inner"><h1 id="heroTitle">Beyond the <em>surface.</em></h1></div></div></div><figcaption class="hero-caption">Infinity Provision · 72 × 60″ · Acrylic and watercolor on canvas</figcaption></figure>
+<figure class="hero-masthead" id="heroMasthead"><div class="hero-banner" id="heroBanner"><img id="heroImageA" class="hero-banner-image hero-image-visible" src="https://155182129.cdn6.editmysite.com/uploads/1/5/5/1/155182129/PSLK5NDLVZKYVUWAFSETQPWB.jpeg?width=1280&optimize=medium" alt="Infinity Provision by David Senecal" fetchpriority="high"><img id="heroImageB" class="hero-banner-image" alt="" aria-hidden="true" decoding="async"><div class="hero-banner-overlay"><div class="shell hero-banner-inner"><h1 id="heroTitle">Beyond the <em>surface.</em></h1></div></div></div><figcaption class="hero-caption"><span id="heroCaptionText">Infinity Provision · 72 × 60″ · Acrylic and watercolor on canvas</span><button id="heroPlayback" class="hero-playback" type="button" aria-label="Pause rotating artwork showcase" hidden>Pause</button></figcaption></figure>
 <header><div class="shell topbar"><div class="brand-identity"><a class="brand" href="#home" aria-label="David Senecal home">DAVID <span>SENECAL</span></a><div class="eyebrow brand-tagline">Contemporary Visual Artist · Ohio</div></div><nav id="mainNav" aria-label="Main navigation"><a href="#about">About</a><a href="#work">Gallery</a><a href="#exhibition-menu">Exhibitions</a><a href="#interactive">Interactive</a><a href="#contact">Contact</a></nav></div></header>
 <main>
 <section id="home" aria-label="Home"></section>
@@ -516,10 +538,117 @@ function readRoute(fragment=location.hash){
  if(!pages.has(id))id='home';
  return {id,selection:id==='work'&&collections[selection]?selection:null,ideas:false,exhibition:null};
 }
+/* The homepage showcase uses two image layers: the outgoing work stays opaque
+   until the incoming artwork has faded in. Only the next work is preloaded. */
+function initHeroSlideshow(){
+ const masthead=document.getElementById('heroMasthead');
+ const layers=[document.getElementById('heroImageA'),document.getElementById('heroImageB')];
+ const heroCaption=document.getElementById('heroCaptionText'),playback=document.getElementById('heroPlayback');
+ if(!masthead||layers.some(layer=>!layer)||!heroCaption||!playback)return {sync(){}};
+ const featured=['New Fires of Autumn','The Pyro-Geometric Accord','Heir Inherent','Isakikaba','092022'];
+ const slides=[{src:layers[0].getAttribute('src'),title:'Infinity Provision',caption:heroCaption.textContent},
+  ...featured.map(title=>paintings.find(item=>item.title===title)).filter(Boolean).map(item=>({
+   src:url(item,item.fullWidth||1280),title:item.title,caption:item.title+(item.caption?' · '+item.caption:'')
+  }))];
+ if(slides.length<2)return {sync(){}};
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const dwell=6500,fade=800;
+ let home=false,paused=motion.matches,active=0,current=0,generation=0,waiting=null,transitioning=false,cancelLoad=null;
+ function canPlay(){return home&&!paused&&!document.hidden;}
+ function updatePlayback(){
+  playback.textContent=paused?'Play':'Pause';
+  playback.setAttribute('aria-label',paused?'Play rotating artwork showcase':'Pause rotating artwork showcase');
+ }
+ function stopWaiting(){
+  generation++;
+  if(waiting!==null){clearTimeout(waiting);waiting=null;}
+  if(cancelLoad)cancelLoad();
+ }
+ function loadLayer(layer,src){
+  return new Promise(resolve=>{
+   let finished=false,timeout=null;
+   const finish=ok=>{
+    if(finished)return;
+    finished=true;
+    if(timeout!==null)clearTimeout(timeout);
+    layer.removeEventListener('load',onLoad);
+    layer.removeEventListener('error',onError);
+    if(cancelLoad===cancel)cancelLoad=null;
+    resolve(ok);
+   };
+   const onLoad=()=>finish(layer.naturalWidth>0),onError=()=>finish(false),cancel=()=>finish(false);
+   cancelLoad=cancel;
+   layer.addEventListener('load',onLoad);
+   layer.addEventListener('error',onError);
+   timeout=setTimeout(()=>finish(false),12000);
+   if(layer.getAttribute('src')!==src)layer.src=src;
+   if(layer.complete&&layer.naturalWidth>0)finish(true);
+  });
+ }
+ async function prepareNext(run){
+  const incoming=layers[1-active];
+  for(let step=1;step<slides.length;step++){
+   if(run!==generation||!canPlay())return null;
+   const index=(current+step)%slides.length;
+   const ok=await loadLayer(incoming,slides[index].src);
+   if(run!==generation||!canPlay())return null;
+   if(ok)return index;
+  }
+  return null;
+ }
+ function crossfade(index){
+  const outgoing=layers[active],incoming=layers[1-active],slide=slides[index];
+  transitioning=true;
+  outgoing.style.zIndex='0';
+  incoming.style.zIndex='1';
+  incoming.alt=slide.title+' by David Senecal';
+  incoming.classList.add('hero-image-visible');
+  function finish(){
+   outgoing.classList.remove('hero-image-visible');
+   outgoing.setAttribute('aria-hidden','true');
+   incoming.removeAttribute('aria-hidden');
+   active=1-active;
+   current=index;
+   heroCaption.textContent=slide.caption;
+   transitioning=false;
+   schedule();
+  }
+  if(motion.matches)finish();
+  else setTimeout(finish,fade);
+ }
+ function schedule(){
+  stopWaiting();
+  if(!canPlay()||transitioning)return;
+  const run=generation;
+  const prepared=prepareNext(run);
+  waiting=setTimeout(async()=>{
+   waiting=null;
+   const index=await prepared;
+   if(run!==generation||!canPlay())return;
+   if(index===null){schedule();return;}
+   crossfade(index);
+  },dwell);
+ }
+ playback.hidden=false;
+ updatePlayback();
+ playback.addEventListener('click',()=>{
+  paused=!paused;
+  updatePlayback();
+  schedule();
+ });
+ document.addEventListener('visibilitychange',schedule);
+ const onMotionChange=event=>{
+  if(event.matches){paused=true;updatePlayback();schedule();}
+ };
+ if(typeof motion.addEventListener==='function')motion.addEventListener('change',onMotionChange);
+ else if(typeof motion.addListener==='function')motion.addListener(onMotionChange);
+ return {sync(nextHome){if(home!==nextHome){home=nextHome;schedule();}}};
+}
+
 function showRoute({focus=false,scroll=true}={}){
  const route=readRoute(),key=route.id+':'+(route.exhibition||''),changed=activeViewKey!==key;activeView=route.id;activeViewKey=key;
  panels.forEach(p=>{p.hidden=p.id!==route.id});
- const isHome=route.id==='home';heroMasthead.hidden=!isHome;document.body.classList.toggle('section-mode',!isHome);
+ const isHome=route.id==='home';heroMasthead.hidden=!isHome;document.body.classList.toggle('section-mode',!isHome);heroSlideshow.sync(isHome);
  if(isHome){if(header.nextElementSibling!==mainContent)header.after(mainContent)}else if(mainContent.nextElementSibling!==header){document.body.insertBefore(mainContent,header)}
  const navTarget=route.exhibition?'exhibition-menu':route.id;
  navLinks.forEach(a=>{const match=a.getAttribute('href')==='#'+navTarget||(exhibitionViews.has(navTarget)&&a.getAttribute('href')==='#exhibition-menu');if(match)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -547,6 +676,7 @@ document.addEventListener('click',e=>{
  showRoute({focus:true});
 });
 window.addEventListener('popstate',()=>showRoute());window.addEventListener('hashchange',()=>showRoute());
+const heroSlideshow=initHeroSlideshow();
 showRoute({scroll:Boolean(location.hash&&location.hash!=='#home')});
 })();
 </script>

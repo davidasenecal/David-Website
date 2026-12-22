@@ -6,7 +6,21 @@
   <meta name="theme-color" content="#171915">
   <meta name="description" content="David Senecal — contemporary painting, layered surfaces, material exploration, and selected exhibitions.">
   <title>David Senecal | Contemporary Artist</title>
+  <script>
+    // Set the loading gate before the browser parses any visible page content.
+    document.documentElement.classList.add('site-booting');
+    window.addEventListener('DOMContentLoaded',function(){
+      // Fail open if an older browser cannot complete the application startup.
+      setTimeout(function(){document.documentElement.classList.remove('site-booting')},3000);
+    },{once:true});
+  </script>
   <style>
+    html{background:#171915}
+    html.site-booting body{visibility:hidden!important}
+    /* Unloaded image elements must never render as outlined empty rectangles. */
+    #mainImage:not([src]),#largeImage:not([src]),#galleryVideoPoster:not([src]),#interviewVideoPoster:not([src]){visibility:hidden}
+    /* Route headings receive programmatic focus for accessibility, not a control outline. */
+    h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none!important;-webkit-tap-highlight-color:transparent}
     :root{--ink:#171915;--paper:#f1eee7;--muted:#9c9b8f;--accent:#d6a76a;--line:rgba(241,238,231,.18);--serif:Georgia,'Times New Roman',serif}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font-family:Arial,Helvetica,sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}button{font:inherit}button,a{outline-offset:5px}::selection{background:#a87940;color:#fff}
     .shell{width:min(1240px,calc(100% - 48px));margin:auto}header{position:sticky;top:0;z-index:20;background:rgba(23,25,21,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -707,14 +721,20 @@ function showIndex(index){
   galleryVideoWatch.href=item.watch;mainTitle.textContent=item.displayTitle||item.title;mainMeta.textContent=caption(item);
   galleryVideo.select(item,()=>{
    if(category!=='Multimedia'||viewList[viewIndex]!==item)return;
-   galleryReady=true;scheduleGallery();
+   galleryReady=true;scheduleGallery();if(activeView==='work')revealInitialPage();
   });return;
+ }
+ // If the first painting is still loading, its metadata and selected title
+ // already refer to the intended artwork rather than an empty caption.
+ if(!mainImage.getAttribute('src')){
+  mainTitle.textContent=item.title;mainMeta.textContent=caption(item);
+  mainButton.setAttribute('aria-label','Enlarge '+item.title);
  }
  setImage(mainImage,mainError,item,1280,()=>{
   if(category==='Multimedia'||viewList[viewIndex]!==item)return;
   mainTitle.textContent=item.title;mainMeta.textContent=caption(item);mainButton.setAttribute('aria-label','Enlarge '+item.title);
   artworkNoteText.textContent=item.description||'';artworkNote.hidden=!item.description;
-  galleryReady=true;scheduleGallery();
+  galleryReady=true;scheduleGallery();if(activeView==='work')revealInitialPage();
  });
  if(dialog.open)paintViewer();
 }
@@ -759,6 +779,13 @@ const navLinks=[...nav.querySelectorAll('a')];
 const exhibitionViews=new Set(['exhibition-menu','capitol-equities','woodland-collection','riffe-gallery','hilton-high-street','zanesville-museum','exhibitions']);
 const titles={home:'Home',work:'Gallery',ideas:'Ideas in Practice','exhibition-menu':'Exhibitions',about:'About','capitol-equities':'Capitol Equities','woodland-collection':'Woodland Spa Sanctuary','riffe-gallery':'A Common Thread — Riffe Gallery','hilton-high-street':'Hilton on High Street','zanesville-museum':'73rd Ohio Annual Exhibition — Zanesville Museum of Art',exhibitions:'Exhibition History',interactive:'Interactive Artwork',contact:'Contact'};
 let activeView='',activeViewKey='',galleryInitialized=false;
+let initialRouteReady=false,initialPageShown=false,initialRevealTimer=null;
+function revealInitialPage(){
+ if(!initialRouteReady||initialPageShown)return;
+ initialPageShown=true;
+ if(initialRevealTimer!==null){clearTimeout(initialRevealTimer);initialRevealTimer=null;}
+ document.documentElement.classList.remove('site-booting');
+}
 const galleryHeading=document.getElementById('galleryHeading'),galleryIntro=document.getElementById('galleryIntro'),galleryEyebrow=document.getElementById('galleryEyebrow'),galleryBack=document.getElementById('galleryExhibitionBack'),galleryFilters=document.getElementById('galleryCollectionControl');
 const photoRoutes={Installation:'capitol-equities',Woodland:'woodland-collection',Riffe:'riffe-gallery',Zanesville:'zanesville-museum'};
 function readRoute(fragment=location.hash){
@@ -870,11 +897,11 @@ function initHeroSlideshow(){
    layer.classList.add('hero-image-visible');
    layer.removeAttribute('aria-hidden');
    heroCaption.textContent=slide.caption;
-   opening=false;schedule();return;
+   opening=false;schedule();if(activeView==='home')revealInitialPage();return;
   }
   opening=false;
   heroCaption.textContent='Artwork temporarily unavailable.';
-  schedule();
+  schedule();if(activeView==='home')revealInitialPage();
  }
  async function prepareNext(run){
   const incoming=layers[1-active];
@@ -977,7 +1004,11 @@ document.addEventListener('click',e=>{
 });
 window.addEventListener('popstate',()=>showRoute());window.addEventListener('hashchange',()=>showRoute());
 const heroSlideshow=initHeroSlideshow();
-showRoute({scroll:Boolean(location.hash&&location.hash!=='#home')});
+showRoute({scroll:true});
+initialRouteReady=true;
+const waitingForFirstMedia=(activeView==='work'&&!galleryReady)||(activeView==='home'&&!document.getElementById('heroCaptionText').textContent);
+if(waitingForFirstMedia)initialRevealTimer=setTimeout(revealInitialPage,1600);
+else revealInitialPage();
 })();
 </script>
 </body>

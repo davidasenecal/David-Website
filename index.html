@@ -471,24 +471,24 @@
     #work .gallery-browse>summary:hover,#work .gallery-browse>summary:focus-visible{color:var(--paper)}
     #work .gallery-collection-current{float:right;color:var(--muted);font-size:12px;margin-left:12px}
     #work .gallery-browse-content{padding:0 0 18px 12px;border-left:1px solid var(--line);margin:0 0 4px 4px}
-    #work .gallery-collection-control{margin:0 0 14px}
+    #work .gallery-collection-control{margin:0}
     #work .gallery-collection-group{color:var(--muted);font-size:11px;line-height:1.5;margin:6px 0 0;letter-spacing:.06em;text-transform:uppercase}
     #work .gallery-collection-choice{--choice-color:var(--paper);border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;min-height:44px;width:100%;padding:9px 8px 9px 0;text-align:left;color:var(--choice-color);font:normal 13px/1.5 Arial,Helvetica,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
     #work .gallery-collection-choice[data-painting]{--choice-color:#afb1ab;padding-left:12px}
     #work .gallery-collection-choice[aria-pressed="true"]::after{content:"✓";color:var(--accent);font-weight:bold}
     #work .gallery-collection-choice:hover,#work .gallery-collection-choice:focus-visible{color:var(--choice-color);background:rgba(241,238,231,.035)}
     #work .gallery-collection-choice[aria-pressed="true"]{background:var(--charcoal-soft,#202221);color:var(--choice-color)}
-    #work .gallery-artwork-control{display:flex;flex-direction:column;gap:7px;min-width:0}
-    #work .gallery-artwork-control>span{color:var(--muted);font-size:12px;line-height:1.35}
-    #work .gallery-browse select{display:block;width:100%;min-width:0;min-height:44px;font:inherit;font-size:14px;line-height:1.25;color:var(--paper);color-scheme:dark;background:var(--charcoal-soft,#202320);border:1px solid var(--charcoal-line,rgba(241,238,231,.18));border-radius:8px;padding:9px 10px;text-overflow:ellipsis;cursor:pointer}
-    #work .gallery-browse select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    #work .gallery-artwork-control{display:flex;flex-direction:column;gap:7px;min-width:0;margin:0 0 14px}
+    #work .gallery-artwork-control>span{color:var(--accent);font-size:12px;line-height:1.35;font-weight:500}
+    #work .gallery-artwork-control select{display:block;width:100%;min-width:0;min-height:44px;font:inherit;font-size:14px;line-height:1.25;color:var(--paper);color-scheme:dark;background:#25251f;border:1px solid rgba(214,167,106,.30);border-radius:8px;padding:9px 10px;text-overflow:ellipsis;cursor:pointer}
+    #work .gallery-artwork-control select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     #work .gallery-playback-row{display:flex;align-items:center;gap:9px;justify-content:flex-end}
     #work .gallery-playback{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;padding:5px 0;min-height:32px;white-space:nowrap}
     #work .gallery-playback:hover,#work .gallery-playback:focus-visible{color:var(--paper)}
     .lightbox-toolbar-actions{display:flex;gap:8px;align-items:center}
     .lightbox #lightboxPlayback{font-size:13px}
     @media(max-width:600px){
-      #work .gallery-browse select{font-size:16px;padding:9px 10px;min-height:44px}
+      #work .gallery-artwork-control select{font-size:16px;padding:9px 10px;min-height:44px}
       #work .gallery-playback-row{gap:7px}
     }
 </style>
@@ -502,6 +502,7 @@
 <div class="viewer" id="artViewer" aria-label="Artwork collection viewer">
 <div class="viewer-stage" id="viewerStage"><button class="viewer-arrow" id="mainPrev" aria-label="Previous artwork" type="button">←</button><button class="viewer-image-button" type="button" id="mainImageButton" aria-label="Enlarge artwork"><img id="mainImage" alt=""><span class="image-error" id="mainError" hidden>Image unavailable.</span></button><div class="video-player" id="galleryVideoPlayer" data-format="landscape" hidden><button class="video-poster" id="galleryVideoPlay" type="button" aria-label="Play video"><img id="galleryVideoPoster" alt="" decoding="async"><span class="video-play-mark" aria-hidden="true">▶</span></button><div class="video-embed" id="galleryVideoEmbed" hidden></div></div><button class="viewer-arrow" id="mainNext" aria-label="Next artwork" type="button">→</button></div>
 <div class="viewer-caption"><div><h3 id="mainTitle"></h3><p id="mainMeta"></p></div><div class="viewer-caption-tools"><div class="gallery-playback-row"><span class="viewer-count" id="galleryStatus" role="status"></span><button id="galleryPlayback" class="gallery-playback" type="button" aria-label="Pause slideshow" hidden>Pause</button></div><button class="fullscreen-link" id="fullscreenButton" type="button">Full screen</button><a class="video-watch-link" id="galleryVideoWatch" target="_blank" rel="noopener noreferrer" hidden>Watch on YouTube ↗</a></div></div>
+<label class="gallery-artwork-control" for="jumpImage"><span id="galleryJumpLabel">Artwork Title</span><select id="jumpImage" aria-label="Browse artworks"></select></label>
 <details id="artworkNote" class="artwork-note" hidden><summary>About this work</summary><p id="artworkNoteText"></p></details>
 <details class="gallery-browse" id="galleryBrowse">
   <summary><span id="galleryBrowseLabel">Browse gallery</span><span class="gallery-collection-current" id="galleryCollectionCurrent">All paintings</span></summary>
@@ -515,7 +516,6 @@
       <button type="button" class="gallery-collection-choice" data-collection-choice="Sketches" aria-pressed="false">Sketches</button>
       <button type="button" class="gallery-collection-choice" data-collection-choice="Multimedia" aria-pressed="false">Multimedia</button>
     </div>
-    <label class="gallery-artwork-control" for="jumpImage"><span id="galleryJumpLabel">Artwork</span><select id="jumpImage" aria-label="Browse artworks"></select></label>
   </div>
 </details></div>
 <noscript><p>Browse the original <a href="https://davidasenecal.square.site/gallery">painting gallery</a> and <a href="https://davidasenecal.square.site/sketches">sketches</a>.</p><details><summary>Multimedia videos</summary><ul><li><a href="https://www.youtube.com/shorts/alaktYyYKp8">“UNLESS (work in progress)” projector test. For “A Common Thread”, 2024, 2025 - David Senecal.</a></li><li><a href="https://www.youtube.com/watch?v=L4-azKh0zX0">Certificate (Motion Graphic)</a></li><li><a href="https://www.youtube.com/watch?v=jDkkbjhSOC4">“Ecliptic Orbitation (Extended)”</a></li><li><a href="https://www.youtube.com/watch?v=mOE2vKtnrXo">ܫܡܥܬܐ ܘܙܟܪܐ</a></li><li><a href="https://www.youtube.com/watch?v=TrPDBWlliY0">“BASIC_MODEL 080124” (motion graphic, audible)</a></li><li><a href="https://www.youtube.com/shorts/88nfHQQdFLs">March Glyph</a></li><li><a href="https://www.youtube.com/watch?v=YfKNye-jGuU">Hallucination_073024</a></li><li><a href="https://www.youtube.com/shorts/wm2R8dYVPMM">“Colors 020525” (motion graphic)</a></li><li><a href="https://www.youtube.com/shorts/9r_Ps085nSE">‎ܠܐ ܬܚܕܘܢ (Motion graphic)</a></li><li><a href="https://www.youtube.com/shorts/bqecuJgtveA">J4NU5</a></li><li><a href="https://www.youtube.com/shorts/NWtyXH91QBU">“120423 (Ulsarpriel)”</a></li></ul></details></noscript>
@@ -658,7 +658,7 @@ function updateCollectionControls(){
 function updateViewerMode(){
  const multimedia=category==='Multimedia';
  mainButton.hidden=multimedia;fullscreen.hidden=multimedia;galleryVideo.player.hidden=!multimedia;galleryVideoWatch.hidden=!multimedia;
- galleryJumpLabel.textContent=multimedia?'Video':'Artwork';
+ galleryJumpLabel.textContent=multimedia?'Video Title':'Artwork Title';
  jump.setAttribute('aria-label',multimedia?'Browse videos':'Browse artworks');
  document.getElementById('mainPrev').setAttribute('aria-label',multimedia?'Previous video':'Previous artwork');
  document.getElementById('mainNext').setAttribute('aria-label',multimedia?'Next video':'Next artwork');
@@ -872,7 +872,7 @@ function showRoute({focus=false,scroll=true}={}){
  navLinks.forEach(a=>{const match=a.getAttribute('href')==='#'+navTarget||(exhibitionViews.has(navTarget)&&a.getAttribute('href')==='#exhibition-menu');if(match)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(route.id==='work'){
   const isExhibition=Boolean(route.exhibition);
-  galleryFilters.hidden=isExhibition;galleryIdeas.hidden=isExhibition;galleryBack.hidden=!isExhibition;
+  galleryBrowse.hidden=isExhibition;galleryFilters.hidden=isExhibition;galleryIdeas.hidden=isExhibition;galleryBack.hidden=!isExhibition;
   galleryBrowseLabel.textContent=isExhibition?'Browse artworks':'Browse gallery';galleryCollectionCurrent.hidden=isExhibition;
   if(changed){galleryBrowse.open=false;gallerySelectHold=false;galleryBrowseHold=false;}
   galleryHeading.textContent=isExhibition?titles[route.exhibition]:'Gallery';

@@ -629,6 +629,29 @@
       #exhibitions .selected-venues ul{column-count:1}
       #exhibitions .selected-venues h3{font-size:18px}
     }
+
+    /* Keep the slideshow's stage at a stable height while grouping the visible image
+       and Full screen control so the latter sits directly beneath every painting. */
+    #work .viewer-artwork-display{--artwork-height:clamp(260px,40vw,465px);min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;height:calc(var(--artwork-height) + 36px)}
+    #work #artViewer:not([data-exhibition]) .viewer-artwork-display{--artwork-height:clamp(420px,70svh,720px)}
+    body.section-mode #work #artViewer .viewer-artwork-display .viewer-image-button{height:auto;max-height:var(--artwork-height);width:100%;min-height:0;flex:0 1 auto}
+    #work .viewer-artwork-display #mainImage{width:auto;height:auto;max-width:100%;max-height:var(--artwork-height);object-fit:contain}
+    #work .viewer-artwork-display #mainImageButton:not(:has(img[src])){min-height:100px}
+    #work .viewer-artwork-display .fullscreen-link{display:block;margin:4px auto 0;padding:5px 10px;min-height:32px;flex:0 0 auto;border:0;border-radius:6px;background:transparent;color:var(--muted);font:normal 11px/1.3 Arial,Helvetica,sans-serif;text-align:center;cursor:pointer}
+    #work .viewer-artwork-display .fullscreen-link:hover,#work .viewer-artwork-display .fullscreen-link:focus-visible{color:var(--accent)}
+    #work .viewer-caption{align-items:center;padding:8px 0 12px}
+    #work .artwork-caption-text{min-width:0}
+    #work .artwork-caption-text .gallery-collection-current{display:block;float:none;margin:0 0 4px;padding:0;color:var(--muted);font:normal 11px/1.3 Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+    #work .artwork-caption-text #galleryStatus{display:block;text-align:left;margin:0 0 4px;font-size:11px;line-height:1.35}
+    #work .viewer-caption-tools{justify-content:center}
+    @media(max-width:600px){
+      #work .viewer-artwork-display{--artwork-height:clamp(220px,65vw,330px)}
+      #work #artViewer:not([data-exhibition]) .viewer-artwork-display{--artwork-height:clamp(315px,105vw,555px)}
+      #work .viewer-caption{padding:8px 0 10px}
+    }
+    @media(max-width:850px) and (orientation:landscape){
+      #work #artViewer:not([data-exhibition]) .viewer-artwork-display{--artwork-height:clamp(260px,76svh,520px)}
+    }
 </style>
 </head>
 <body>
@@ -639,12 +662,12 @@
 <section id="gallery-menu" class="section"><div class="shell"><h2 class="section-title">Gallery</h2><div class="collection-links gallery-menu-cards"><a class="collection-link" href="#work/Paintings"><span><strong>Painting</strong></span></a><a class="collection-link" href="#work/Sketches"><span><strong>Sketches</strong></span></a><a class="collection-link" href="#work/Multimedia"><span><strong>Multimedia</strong></span></a></div></div></section>
 <section id="work" class="section"><div class="shell"><a id="galleryExhibitionBack" class="section-back" href="#exhibition-menu" hidden>← Exhibition details</a><div class="section-head"><div><div id="galleryEyebrow" class="eyebrow">Selected artwork</div><h2 id="galleryHeading" class="section-title">Gallery</h2></div><p id="galleryIntro">Browse painting, sketches and multimedia.</p></div>
 <div class="viewer" id="artViewer" aria-label="Artwork collection viewer">
-<div class="viewer-stage" id="viewerStage"><button class="viewer-arrow" id="mainPrev" aria-label="Previous artwork" type="button">←</button><button class="viewer-image-button" type="button" id="mainImageButton" aria-label="Enlarge artwork"><img id="mainImage" alt=""><span class="image-error" id="mainError" hidden>Image unavailable.</span></button><div class="video-player" id="galleryVideoPlayer" data-format="landscape" hidden><button class="video-poster" id="galleryVideoPlay" type="button" aria-label="Play video"><img id="galleryVideoPoster" alt="" decoding="async"><span class="video-play-mark" aria-hidden="true">▶</span></button><div class="video-embed" id="galleryVideoEmbed" hidden></div></div><button class="viewer-arrow" id="mainNext" aria-label="Next artwork" type="button">→</button></div>
-<div class="viewer-caption"><div><h3 id="mainTitle"></h3><p id="mainMeta"></p></div><div class="viewer-caption-tools"><div class="gallery-playback-row"><span class="viewer-count" id="galleryStatus" role="status"></span><button id="galleryPlayback" class="gallery-playback" type="button" aria-label="Pause slideshow" hidden>Pause</button></div><button class="fullscreen-link" id="fullscreenButton" type="button">Full screen</button><a class="video-watch-link" id="galleryVideoWatch" target="_blank" rel="noopener noreferrer" hidden>Watch on YouTube</a></div></div>
+<div class="viewer-stage" id="viewerStage"><button class="viewer-arrow" id="mainPrev" aria-label="Previous artwork" type="button">←</button><div class="viewer-artwork-display" id="mainArtworkDisplay"><button class="viewer-image-button" type="button" id="mainImageButton" aria-label="Enlarge artwork"><img id="mainImage" alt=""><span class="image-error" id="mainError" hidden>Image unavailable.</span></button><button class="fullscreen-link" id="fullscreenButton" type="button">Full screen</button></div><div class="video-player" id="galleryVideoPlayer" data-format="landscape" hidden><button class="video-poster" id="galleryVideoPlay" type="button" aria-label="Play video"><img id="galleryVideoPoster" alt="" decoding="async"><span class="video-play-mark" aria-hidden="true">▶</span></button><div class="video-embed" id="galleryVideoEmbed" hidden></div></div><button class="viewer-arrow" id="mainNext" aria-label="Next artwork" type="button">→</button></div>
+<div class="viewer-caption"><div class="artwork-caption-text"><div class="gallery-collection-current" id="galleryCollectionCurrent">PAINTING</div><h3 id="mainTitle"></h3><span class="viewer-count" id="galleryStatus" role="status"></span><p id="mainMeta"></p></div><div class="viewer-caption-tools"><div class="gallery-playback-row"><button id="galleryPlayback" class="gallery-playback" type="button" aria-label="Pause slideshow" hidden>Pause</button></div><a class="video-watch-link" id="galleryVideoWatch" target="_blank" rel="noopener noreferrer" hidden>Watch on YouTube</a></div></div>
 <label class="gallery-artwork-control" for="jumpImage"><span id="galleryJumpLabel">Artwork Title</span><select id="jumpImage" aria-label="Browse artworks"></select></label>
 <details id="artworkNote" class="artwork-note" hidden><summary>About this work</summary><p id="artworkNoteText"></p></details>
-<details class="gallery-browse" id="galleryBrowse">
-  <summary><span id="galleryBrowseLabel">Browse gallery</span><span class="gallery-collection-current" id="galleryCollectionCurrent">PAINTING</span></summary>
+<details class="gallery-browse" id="galleryBrowse" open>
+  <summary><span id="galleryBrowseLabel">Browse gallery</span></summary>
   <div class="gallery-browse-content">
     <div class="gallery-collection-control" id="galleryCollectionControl" role="group" aria-label="Gallery collections">
       <button type="button" class="collection-link gallery-collection-choice" data-collection-choice="Paintings" aria-pressed="true"><span><strong>Painting</strong></span></button>
@@ -752,7 +775,7 @@ jump.addEventListener('focus',()=>{gallerySelectHold=true;scheduleGallery()});
 jump.addEventListener('pointerdown',()=>{gallerySelectHold=true;scheduleGallery()});
 jump.addEventListener('blur',()=>{gallerySelectHold=false;scheduleGallery()});
 document.addEventListener('pointerdown',event=>{if(gallerySelectHold&&event.target!==jump){gallerySelectHold=false;scheduleGallery()}},true);
-galleryBrowse.addEventListener('toggle',()=>{galleryBrowseHold=galleryBrowse.open;if(!galleryBrowse.open)gallerySelectHold=false;scheduleGallery()});
+galleryBrowse.addEventListener('toggle',()=>{galleryBrowseHold=false;if(!galleryBrowse.open)gallerySelectHold=false;scheduleGallery()});
 artworkNote.addEventListener('toggle',scheduleGallery);
 function makeVideoController(prefix){
  const player=document.getElementById(prefix+'Player'),play=document.getElementById(prefix+'Play'),poster=document.getElementById(prefix+'Poster'),host=document.getElementById(prefix+'Embed');
@@ -794,7 +817,7 @@ function updateCollectionControls(){
 }
 function updateViewerMode(){
  const multimedia=category==='Multimedia';
- mainButton.hidden=multimedia;fullscreen.hidden=multimedia;galleryVideo.player.hidden=!multimedia;galleryVideoWatch.hidden=!multimedia;
+ document.getElementById("mainArtworkDisplay").hidden=multimedia;mainButton.hidden=multimedia;fullscreen.hidden=multimedia;galleryVideo.player.hidden=!multimedia;galleryVideoWatch.hidden=!multimedia;
  galleryJumpLabel.textContent=multimedia?'Video Title':category==='Installation'?'Photograph':'Artwork Title';
  jump.setAttribute('aria-label',multimedia?'Browse videos':category==='Installation'?'Select photograph':'Browse artworks');
  document.getElementById('mainPrev').setAttribute('aria-label',multimedia?'Previous video':'Previous artwork');
@@ -1310,7 +1333,7 @@ function showRoute({focus=false,scroll=true}={}){
   else{artViewer.removeAttribute('data-exhibition');dialog.removeAttribute('data-exhibition');}
   galleryBrowse.hidden=isExhibition;galleryFilters.hidden=isExhibition;galleryBack.hidden=false;
   galleryBrowseLabel.textContent=isExhibition?'Browse artworks':'Browse gallery';galleryCollectionCurrent.hidden=isExhibition;
-  if(changed){galleryBrowse.open=false;gallerySelectHold=false;galleryBrowseHold=false;}
+  if(changed){galleryBrowse.open=!isExhibition;gallerySelectHold=false;galleryBrowseHold=false;}
   const belowPhotoHeading=route.selection==='Installation';
   galleryHeading.closest('.section-head').hidden=belowPhotoHeading;
   if(belowPhotoHeading)mainTitle.setAttribute('aria-level','2');else mainTitle.removeAttribute('aria-level');

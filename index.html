@@ -500,9 +500,9 @@
     #work .gallery-collection-choice[aria-pressed="true"]::after{content:"✓";color:var(--accent);font-weight:bold}
     #work .gallery-collection-choice:hover,#work .gallery-collection-choice:focus-visible{color:var(--choice-color);background:rgba(241,238,231,.035)}
     #work .gallery-collection-choice[aria-pressed="true"]{background:var(--charcoal-soft,#202221);color:var(--choice-color)}
-    #work .viewer-image-button img[data-trim-bottom]{width:auto;height:auto;max-width:100%;max-height:100%;clip-path:inset(0 0 1.5% 0)}
-    #artLightbox .lightbox-stage img[data-trim-bottom]{clip-path:inset(0 0 1.5% 0)}
-    .image-fade-ghost[data-trim-bottom]{inset:50% auto auto 50%!important;transform:translate(-50%,-50%);width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;clip-path:inset(0 0 1.5% 0)}
+
+
+
 
 
 
@@ -725,6 +725,39 @@
         max-width:min(100%,360px,52svh);
       }
     }
+    /* Full artwork presentation: use the original aspect ratio at all
+       viewport sizes. Avoid forcing a photograph into a square or clipping
+       a portrait or landscape to the dimensions of its surrounding frame. */
+    #work #artViewer .viewer-artwork-display{
+      height:auto;min-height:0;max-width:100%;align-self:center;
+    }
+    body.section-mode #work #artViewer .viewer-artwork-display .viewer-image-button,
+    #work #artViewer .viewer-artwork-display .viewer-image-button{
+      width:100%;height:auto;min-width:0;min-height:0;
+      max-height:none;flex:0 0 auto;overflow:visible;border-radius:0;
+    }
+    #work #artViewer .viewer-artwork-display #mainImage,
+    #work #artViewer .viewer-artwork-display #mainImage.image-fade-in{
+      display:block;width:auto;height:auto;min-width:0;min-height:0;
+      max-width:100%;max-height:var(--artwork-height);
+      flex:0 0 auto;object-fit:contain!important;object-position:center;
+      clip-path:none!important;transform:none!important;border-radius:0;
+    }
+    #work #artViewer .viewer-artwork-display .viewer-image-button:not(:has(img[src])){
+      min-height:100px;
+    }
+    #artLightbox .lightbox-stage{overflow:visible;min-height:0;max-width:100%}
+    #artLightbox .lightbox-stage #largeImage,
+    #artLightbox .lightbox-stage #largeImage.image-fade-in{
+      display:block;width:auto;height:auto;min-width:0;min-height:0;
+      max-width:100%;max-height:max(100px,calc(100dvh - 175px));
+      flex:0 0 auto;object-fit:contain!important;object-position:center;
+      clip-path:none!important;transform:none!important;border-radius:0;
+    }
+    #work .viewer-image-button .image-fade-ghost,
+    #artLightbox .lightbox-stage .image-fade-ghost{
+      clip-path:none!important;object-fit:contain!important;
+    }
 </style>
 </head>
 <body>
@@ -906,90 +939,49 @@ function updateViewerMode(){
  if(!multimedia)galleryVideo.clear();
 }
 
-/* The white photo margins are not part of a painting. Inspect accessible pixels
-   conservatively; retain the complete composition and never trim sketches/photos. */
+/* Keep gallery artwork faithful to the original composition. No edge
+   detection, automatic cropping, or fixed-size thumbnails for paintings. */
 const paintingIds=new Set(paintings.filter(p=>p.id).map(p=>p.id));
-const paintedCropOverrides={
- E6TZWZMOZMTIZAUAATEERY7X:[0,0,0,1.1], // 081319: thin left paper edge
- HT55ABTULWF47UIYRO3P7EAI:[0,0,0,0.65], // Past Suffering: left edge
- '6Y6SGUAPV2O3GDE6YEENJ7GJ':[0,0,1.5,0],
- CIDRHCAZTVH7L254NHUOA7FE:[0,0,1.5,0],
- '4Y6IVEV42CIMPRN6JAWXQO6G':[3.4,3.8,3.0,3.0], // 060218: white photo surround
- HRJL26L2JOA723QS7Y5U4DSR:[0,0,0.65,0]
-};
 function isPainting(item){return Boolean(item&&(paintingIds.has(item.id)||item===heroesMonument));}
-function paintingTrimFallback(item){
- if(!isPainting(item))return [0,0,0,0];
- if(item.src)return [0,0,0,0];
- return paintedCropOverrides[item.id]||[0.6,0.6,0.6,0.6];
-}
-function measurePaintingTrim(img,item){
- const fallback=paintingTrimFallback(item);
- if(!isPainting(item)||!img.naturalWidth||!img.naturalHeight)return fallback;
- try{
-  const c=document.createElement('canvas'),scale=Math.min(1,720/Math.max(img.naturalWidth,img.naturalHeight));
-  c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
-  const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,c.width,c.height);
-  const {width:w,height:h}=c,d=ctx.getImageData(0,0,w,h).data;
-  // A margin must be consistently very light, nearly neutral and continuous.
-  // Exclude corner overlap, and only scan a small fraction of each edge.
-  const white=(x,y)=>{const p=(y*w+x)*4;const r=d[p],g=d[p+1],b=d[p+2];return Math.min(r,g,b)>=235&&Math.max(r,g,b)-Math.min(r,g,b)<=14};
-  function edge(side){
-   const vertical=side===1||side===3,depth=vertical?w:h,across=vertical?h:w;
-   const start=Math.floor(across*.04),end=Math.ceil(across*.96),cap=Math.max(1,Math.floor(depth*.065));let n=0;
-   for(let i=0;i<cap;i++){
-    let count=0,total=0;
-    for(let j=start;j<end;j+=2){const x=side===1?w-1-i:side===3?i:j,y=side===0?i:side===2?h-1-i:j;if(white(x,y))count++;total++;}
-    if(!total||count/total<.985)break;
-    n++;
-   }
-   // Do not interpret a broad bright portion of a canvas as a white border.
-   return n>0&&n<cap?Math.min(6.5,(n+.5)/depth*100):0;
-  }
-  const detected=[0,1,2,3].map(edge);
-  const explicit=paintedCropOverrides[item.id]||[0,0,0,0];
-  return detected.map((v,i)=>Math.max(v,explicit[i]));
- }catch(_){return fallback}
-}
-function applyPaintingTrim(image,item,trim){
- const use=isPainting(item)&&trim.some(v=>v>0);
- if(use){image.setAttribute('data-painting-trim','');image.style.clipPath='inset('+trim.map(v=>v.toFixed(3)+'%').join(' ')+')';}
- else {image.removeAttribute('data-painting-trim');image.style.removeProperty('clip-path');}
+function galleryImageCandidates(item,width){
+ const resized=url(item,width);
+ // Request original files rather than retailer-generated display thumbnails
+ // when an original painting asset is available. Keep a display-size fallback.
+ const candidates=isPainting(item)&&!item.src
+  ? [item.base+item.id+'.jpeg',resized,url(item,1280),url(item,160)]
+  : [resized,url(item,2400)];
+ return [...new Set(candidates)];
 }
 
 /* Preload the next image, then crossfade it with the currently displayed image. */
 const imageTransitions=new WeakMap();
 function setImage(image,error,item,width,onReady){
  let state=imageTransitions.get(image);if(!state){state={token:0,ghost:null,timer:null};imageTransitions.set(image,state)}
- const token=++state.token,primary=url(item,width),backup=url(item,item.base===paintingBase?160:2400);
+ const token=++state.token,candidates=galleryImageCandidates(item,width),primary=candidates[0];
  const parent=image.parentElement;parent?.setAttribute('aria-busy','true');if(error)error.hidden=true;
  const current=()=>state.token===token;
  function clean(){if(state.timer){clearTimeout(state.timer);state.timer=null}if(state.ghost){state.ghost.remove();state.ghost=null}image.classList.remove('image-fade-in')}
- function finish(src,trim=paintingTrimFallback(item)){if(!current())return;clean();const previous=image.currentSrc||image.src||'';
+ function finish(src){if(!current())return;clean();const previous=image.currentSrc||image.src||'';
   const canFade=parent&&image.complete&&image.naturalWidth>0&&!image.hidden&&previous!==src&&!(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   if(canFade){const ghost=image.cloneNode(false);ghost.removeAttribute('id');ghost.className='image-fade-ghost';ghost.alt='';ghost.setAttribute('aria-hidden','true');ghost.src=previous;parent.append(ghost);state.ghost=ghost}
-  image.removeAttribute('data-trim-bottom');
-  applyPaintingTrim(image,item,trim);state.trim=trim;
+  // Clear any inherited cropping styles; preserve every source-image pixel.
+  image.removeAttribute('data-trim-bottom');image.removeAttribute('data-painting-trim');
+  image.style.removeProperty('clip-path');
   image.alt=item.title;image.hidden=false;image.src=src;if(error)error.hidden=true;
   if(canFade){void image.offsetWidth;image.classList.add('image-fade-in');state.timer=setTimeout(clean,230)}
   parent?.removeAttribute('aria-busy');onReady?.();
  }
  function fail(){if(!current())return;clean();image.hidden=true;if(error)error.hidden=false;parent?.removeAttribute('aria-busy');onReady?.()}
  if(typeof Image==='undefined'){finish(primary);return}
- function attempt(src,allowFallback,inspectEdges=isPainting(item)){
-  const preloader=new Image();
-  if(inspectEdges&&!src.startsWith('data:'))preloader.crossOrigin='anonymous';
-  preloader.onload=()=>{if(!current())return;finish(src,inspectEdges?measurePaintingTrim(preloader,item):paintingTrimFallback(item));};
-  preloader.onerror=()=>{if(!current())return;
-   // Image hosts may allow display but not canvas access. Retry a normal image before falling back to another size.
-   if(inspectEdges&&!src.startsWith('data:'))attempt(src,allowFallback,false);
-   else if(allowFallback&&backup!==src)attempt(backup,false);
-   else fail();
-  };
+ function attempt(index){
+  if(index>=candidates.length){fail();return}
+  const src=candidates[index],preloader=new Image();
+  preloader.onload=()=>{if(current())finish(src)};
+  preloader.onerror=()=>{if(current())attempt(index+1)};
   preloader.src=src;
  }
- if(image.complete&&image.naturalWidth>0&&(image.currentSrc||image.src)===primary){finish(primary,state.trim||paintingTrimFallback(item));return}
- attempt(primary,true);
+ if(image.complete&&image.naturalWidth>0&&(image.currentSrc||image.src)===primary){finish(primary);return}
+ attempt(0);
 }
 function paintViewer(){if(category==='Multimedia')return;const item=viewList[viewIndex];position.textContent=(viewIndex+1)+' / '+viewList.length;setImage(large,largeError,item,item.fullWidth,()=>{largeTitle.textContent=item.displayTitle||item.title;largeMeta.textContent=caption(item)})}
 function showIndex(index){

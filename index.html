@@ -473,10 +473,11 @@
     #work .gallery-browse-content{padding:0 0 18px 12px;border-left:1px solid var(--line);margin:0 0 4px 4px}
     #work .gallery-collection-control{margin:0 0 14px}
     #work .gallery-collection-group{color:var(--muted);font-size:11px;line-height:1.5;margin:6px 0 0;letter-spacing:.06em;text-transform:uppercase}
-    #work .gallery-collection-choice{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;min-height:44px;width:100%;padding:9px 8px 9px 0;text-align:left;color:var(--paper);font:normal 13px/1.5 Arial,Helvetica,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
-    #work .gallery-collection-choice[data-painting]{padding-left:12px}
+    #work .gallery-collection-choice{--choice-color:var(--paper);border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;min-height:44px;width:100%;padding:9px 8px 9px 0;text-align:left;color:var(--choice-color);font:normal 13px/1.5 Arial,Helvetica,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+    #work .gallery-collection-choice[data-painting]{--choice-color:#afb1ab;padding-left:12px}
     #work .gallery-collection-choice[aria-pressed="true"]::after{content:"✓";color:var(--accent);font-weight:bold}
-    #work .gallery-collection-choice:hover,#work .gallery-collection-choice:focus-visible{color:var(--paper);background:rgba(241,238,231,.035)}
+    #work .gallery-collection-choice:hover,#work .gallery-collection-choice:focus-visible{color:var(--choice-color);background:rgba(241,238,231,.035)}
+    #work .gallery-collection-choice[aria-pressed="true"]{background:var(--charcoal-soft,#202221);color:var(--choice-color)}
     #work .gallery-artwork-control{display:flex;flex-direction:column;gap:7px;min-width:0}
     #work .gallery-artwork-control>span{color:var(--muted);font-size:12px;line-height:1.35}
     #work .gallery-browse select{display:block;width:100%;min-width:0;min-height:44px;font:inherit;font-size:14px;line-height:1.25;color:var(--paper);color-scheme:dark;background:var(--charcoal-soft,#202320);border:1px solid var(--charcoal-line,rgba(241,238,231,.18));border-radius:8px;padding:9px 10px;text-overflow:ellipsis;cursor:pointer}
@@ -507,7 +508,7 @@
   <div class="gallery-browse-content">
     <div class="gallery-collection-control" id="galleryCollectionControl" role="group" aria-label="Gallery collections">
       <div class="gallery-collection-group">Painting</div>
-      <button type="button" class="gallery-collection-choice" data-collection-choice="Paintings" data-painting aria-pressed="true">All paintings</button>
+      <button type="button" class="gallery-collection-choice" data-collection-choice="Paintings" aria-pressed="true">All paintings</button>
       <button type="button" class="gallery-collection-choice" data-collection-choice="Small" data-painting aria-pressed="false">Small paintings</button>
       <button type="button" class="gallery-collection-choice" data-collection-choice="Medium" data-painting aria-pressed="false">Medium paintings</button>
       <button type="button" class="gallery-collection-choice" data-collection-choice="Large" data-painting aria-pressed="false">Large paintings</button>
@@ -571,7 +572,7 @@ const galleryVideoWatch=document.getElementById('galleryVideoWatch'),galleryJump
 const galleryPlayback=document.getElementById('galleryPlayback'),lightboxPlayback=document.getElementById('lightboxPlayback');
 const galleryMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const GALLERY_DWELL=6500;
-let galleryActive=false,galleryPlaying=!galleryMotion.matches,galleryReady=false,galleryTimer=null,gallerySelectHold=false;
+let galleryActive=false,galleryPlaying=!galleryMotion.matches,galleryReady=false,galleryTimer=null,gallerySelectHold=false,galleryBrowseHold=false;
 function clearGalleryTimer(){if(galleryTimer!==null){clearTimeout(galleryTimer);galleryTimer=null}}
 function updateGalleryPlayback(){
  const label=galleryPlaying?'Pause':'Play';
@@ -585,24 +586,24 @@ function updateGalleryPlayback(){
 }
 function scheduleGallery(){
  clearGalleryTimer();updateGalleryPlayback();
- if(!galleryActive||!galleryPlaying||!galleryReady||document.hidden||gallerySelectHold||galleryBrowse.open||artworkNote.open||viewList.length<2)return;
+ if(!galleryActive||!galleryPlaying||!galleryReady||document.hidden||gallerySelectHold||galleryBrowseHold||artworkNote.open||viewList.length<2)return;
  galleryTimer=setTimeout(()=>{
   galleryTimer=null;
-  if(galleryActive&&galleryPlaying&&galleryReady&&!document.hidden&&!gallerySelectHold&&!galleryBrowse.open&&!artworkNote.open)showIndex(viewIndex+1);
+  if(galleryActive&&galleryPlaying&&galleryReady&&!document.hidden&&!gallerySelectHold&&!galleryBrowseHold&&!artworkNote.open)showIndex(viewIndex+1);
  },GALLERY_DWELL);
 }
-function resetGalleryPlayback(){galleryPlaying=!galleryMotion.matches;gallerySelectHold=false;clearGalleryTimer();updateGalleryPlayback()}
+function resetGalleryPlayback(){galleryPlaying=!galleryMotion.matches;gallerySelectHold=false;galleryBrowseHold=false;clearGalleryTimer();updateGalleryPlayback()}
 function pauseGalleryPlayback(){galleryPlaying=false;scheduleGallery()}
 function toggleGalleryPlayback(){
  galleryPlaying=!galleryPlaying;gallerySelectHold=false;
- if(galleryPlaying){galleryBrowse.open=false;if(category==='Multimedia')galleryVideo.stop();}
+ if(galleryPlaying){galleryBrowseHold=false;if(category==='Multimedia')galleryVideo.stop();}
  scheduleGallery();
 }
 function setGalleryActive(active){
  if(galleryActive===active)return;
  galleryActive=active;
  if(active)resetGalleryPlayback();
- else {clearGalleryTimer();gallerySelectHold=false;galleryBrowse.open=false;}
+ else {clearGalleryTimer();gallerySelectHold=false;galleryBrowseHold=false;galleryBrowse.open=false;}
 }
 [galleryPlayback,lightboxPlayback].forEach(button=>button.addEventListener('click',toggleGalleryPlayback));
 document.addEventListener('visibilitychange',scheduleGallery);
@@ -614,7 +615,7 @@ jump.addEventListener('focus',()=>{gallerySelectHold=true;scheduleGallery()});
 jump.addEventListener('pointerdown',()=>{gallerySelectHold=true;scheduleGallery()});
 jump.addEventListener('blur',()=>{gallerySelectHold=false;scheduleGallery()});
 document.addEventListener('pointerdown',event=>{if(gallerySelectHold&&event.target!==jump){gallerySelectHold=false;scheduleGallery()}},true);
-galleryBrowse.addEventListener('toggle',()=>{if(!galleryBrowse.open)gallerySelectHold=false;scheduleGallery()});
+galleryBrowse.addEventListener('toggle',()=>{galleryBrowseHold=galleryBrowse.open;if(!galleryBrowse.open)gallerySelectHold=false;scheduleGallery()});
 artworkNote.addEventListener('toggle',scheduleGallery);
 function makeVideoController(prefix){
  const player=document.getElementById(prefix+'Player'),play=document.getElementById(prefix+'Play'),poster=document.getElementById(prefix+'Poster'),host=document.getElementById(prefix+'Embed');
@@ -717,8 +718,8 @@ function setFilter(value){
 function chooseCollection(value){setFilter(value);if(activeView==='work')history.replaceState(null,'','#work/'+value);}
 
 function step(n){showIndex(viewIndex+n)}
-collectionChoices.forEach(button=>button.addEventListener('click',()=>{galleryBrowse.open=false;gallerySelectHold=false;chooseCollection(button.dataset.collectionChoice);galleryBrowse.querySelector('summary').focus({preventScroll:true});}));
-jump.addEventListener('change',()=>{galleryBrowse.open=false;gallerySelectHold=false;showIndex(Number(jump.value));galleryBrowse.querySelector('summary').focus({preventScroll:true});});
+collectionChoices.forEach(button=>button.addEventListener('click',()=>{galleryBrowseHold=false;gallerySelectHold=false;chooseCollection(button.dataset.collectionChoice);}));
+jump.addEventListener('change',()=>{galleryBrowseHold=false;gallerySelectHold=false;showIndex(Number(jump.value));});
 document.getElementById('mainPrev').addEventListener('click',()=>step(-1));document.getElementById('mainNext').addEventListener('click',()=>step(1));
 function openViewer(trigger){if(category==='Multimedia')return;returnFocus=trigger;paintViewer();if(!dialog.open){priorOverflow=document.body.style.overflow;document.body.style.overflow='hidden';dialog.showModal()}document.getElementById('closeViewer').focus();scheduleGallery()}
 mainButton.addEventListener('click',()=>{if(Date.now()>suppressClickUntil)openViewer(mainButton)});fullscreen.addEventListener('click',()=>openViewer(fullscreen));
@@ -873,7 +874,7 @@ function showRoute({focus=false,scroll=true}={}){
   const isExhibition=Boolean(route.exhibition);
   galleryFilters.hidden=isExhibition;galleryIdeas.hidden=isExhibition;galleryBack.hidden=!isExhibition;
   galleryBrowseLabel.textContent=isExhibition?'Browse artworks':'Browse gallery';galleryCollectionCurrent.hidden=isExhibition;
-  if(changed){galleryBrowse.open=false;gallerySelectHold=false;}
+  if(changed){galleryBrowse.open=false;gallerySelectHold=false;galleryBrowseHold=false;}
   galleryHeading.textContent=isExhibition?titles[route.exhibition]:'Gallery';
   galleryEyebrow.textContent=isExhibition?'Exhibition photographs':'Selected artwork';
   galleryIntro.textContent=isExhibition?'Browse installation photographs. Tap an image to enlarge it.':'Browse painting, sketches and multimedia.';
